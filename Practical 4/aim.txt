@@ -1,0 +1,5 @@
+Aim: Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.
+
+Objective:
+
+To develop a course information webpage using HTML5 by implementing ordered lists, unordered lists, nested lists, tables, hyperlinks, and navigation links to organize and present course details in a structured and user-friendly manner.
