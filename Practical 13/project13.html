@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product and Service Showcase</title>
+    <link rel="stylesheet" href="13.css">
+    <style>
+        .welcome {
+            background-color: #e7f1ff;
+            padding: 15px;
+            margin: 15px auto;
+            border-left: 5px solid #2878c8;
+            text-align: center;
+        }
+        #main-title {
+            color: #173b68;
+            text-align: center;
+        }
+        .highlight {
+            color: #16804a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PRODUCT & SERVICE HUB</h1>
+        <p>Your Destination for Quality Products and Professional Services</p>
+    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#boxmodel">CSS Box Model</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <main>
+        <section id="home" class="welcome">
+            <h2 id="main-title">Welcome to Our Digital Store</h2>
+            <p>
+                Explore modern products and professional services designed to support education, technology, business, and everyday life.Our goal is to provide quality, convenience, and customer satisfaction.
+            </p>
+            <p class="highlight">
+                Quality Products | Affordable Services | Customer Satisfaction
+            </p>
+        </section>
+        <section id="products">
+            <h2>Our Featured Products</h2>
+            <div class="card-container">
+                <article class="product-card">
+                    <div class="product-image laptop">💻</div>
+                    <h3>Smart Laptop</h3>
+                    <p>
+                        A modern laptop for programming, online learning,office work, presentations, and entertainment.
+                    </p>
+                    <ul>
+                        <li>Fast performance</li>
+                        <li>High-quality display</li>
+                        <li>Portable design</li>
+                    </ul>
+                    <h4>Price: ₹55,999</h4>
+                    <button type="button">View Product</button>
+                </article>
+                <article class="product-card">
+                    <div class="product-image headphones">🎧</div>
+                    <h3>Wireless Headphones</h3>
+                    <p>
+                        Comfortable headphones for music, online classes,video meetings, and entertainment.
+                    </p>
+                    <ul>
+                        <li>Wireless connectivity</li>
+                        <li>Clear audio quality</li>
+                        <li>Rechargeable battery</li>
+                    </ul>
+                    <h4>Price: ₹2,499</h4>
+                    <button type="button">View Product</button>
+                </article>
+                <article class="product-card">
+                    <div class="product-image watch">⌚</div>
+                    <h3>Smart Watch</h3>
+                    <p>
+                        A wearable device with useful notifications,activity tracking, and a modern display.
+                    </p>
+                    <ul>
+                        <li>Touch display</li>
+                        <li>Mobile notifications</li>
+                        <li>Activity tracking</li>
+                    </ul>
+                    <h4>Price: ₹3,999</h4>
+                    <button type="button">View Product</button>
+                </article>
+            </div>
+        </section>
+        <section class="comparison-section">
+            <h2>Product Comparison</h2>
+            <p>
+                Compare the main features and prices of our featured products to understand their different uses.
+            </p>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Main Use</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Smart Laptop</td>
+                        <td>Programming and Learning</td>
+                        <td>₹55,999</td>
+                    </tr>
+                    <tr>
+                        <td>Wireless Headphones</td>
+                        <td>Music and Online Classes</td>
+                        <td>₹2,499</td>
+                    </tr>
+                    <tr>
+                        <td>Smart Watch</td>
+                        <td>Notifications and Tracking</td>
+                        <td>₹3,999</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>How to Select the Right Product?</h3>
+            <p>
+                Before selecting a product, consider its purpose,important features, price, durability, and compatibility with your requirements. Comparing these factors helps customers make informed decisions.
+            </p>
+        </section>
+        <section id="services" class="services">
+            <h2>Our Professional Services</h2>
+            <div class="card-container">
+                <article class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>
+                        Creating attractive and responsive websites using HTML, CSS, and modern web development techniques.
+                    </p>
+                    <ul>
+                        <li>Website design</li>
+                        <li>Page development</li>
+                        <li>Website maintenance</li>
+                    </ul>
+                    <h4>Starting at ₹4,999</h4>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Graphic Designing</h3>
+                    <p>
+                        Designing creative posters, banners, presentations,and digital graphics for different purposes.
+                    </p>
+                    <ul>
+                        <li>Poster designing</li>
+                        <li>Banner creation</li>
+                        <li>Presentation design</li>
+                    </ul>
+                    <h4>Starting at ₹999</h4>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Technical Support</h3>
+                    <p>
+                        Providing general assistance with software,computer setup, and common technical issues.
+                    </p>
+                    <ul>
+                        <li>Software assistance</li>
+                        <li>Computer setup</li>
+                        <li>Basic troubleshooting</li>
+                    </ul>
+                    <h4>Starting at ₹499</h4>
+                </article>
+            </div>
+        </section>
+        <section class="service-benefits">
+            <h2>Benefits of Our Services</h2>
+            <div class="benefit-grid">
+                <article>
+                    <h3>Time Saving</h3>
+                    <p>
+                        Organized professional services help customers manage their technical and creative requirements more conveniently.
+                    </p>
+                </article>
+                <article>
+                    <h3>Professional Guidance</h3>
+                    <p>
+                        Clear information and structured assistance help customers understand different solutions.
+                    </p>
+                </article>
+                <article>
+                    <h3>Flexible Solutions</h3>
+                    <p>
+                        Different service options allow customers to select solutions according to their needs.
+                    </p>
+                </article>
+            </div>
+        </section>
+        <section id="boxmodel" class="box-section">
+            <h2>Understanding the CSS Box Model</h2>
+            <p>
+                The CSS box model explains how space is arranged around every HTML element. It consists of content, padding,border, and margin.
+            </p>
+            <div class="margin-box">MARGIN
+                <div class="border-box">BORDER
+                    <div class="padding-box">PADDING
+                        <div class="content-box">CONTENT
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="explanation">
+                <p><strong>Content:</strong> The text, image, or information inside an element.</p>
+                <p><strong>Padding:</strong> Space between the content and border.</p>
+                <p><strong>Border:</strong> The outline surrounding the element.</p>
+                <p><strong>Margin:</strong> Space outside the element's border.</p>
+            </div>
+        </section>
+        <section class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <article>
+                <h3>1. What is a product card?</h3>
+                <p>
+                    A product card is a webpage component that displays product information such as its name, description,features, and price.
+                </p>
+            </article>
+            <article>
+                <h3>2. Why are margins used?</h3>
+                <p>
+                    Margins create space outside an element's border and prevent different cards from appearing crowded.
+                </p>
+            </article>
+            <article>
+                <h3>3. What is the purpose of padding?</h3>
+                <p>
+                    Padding creates space between the content and the border, improving the appearance and readability of a card.
+                </p>
+            </article>
+            <article>
+                <h3>4. What does box-sizing: border-box do?</h3>
+                <p>
+                    It includes padding and borders within the declared width and height of an element.
+                </p>
+            </article>
+        </section>
+        <section id="contact" class="contact">
+            <h2>Contact Us</h2>
+            <p>Send us your questions about our products and services.</p>
+            <form action="#" method="get">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <label for="message">Your Message:</label>
+                <textarea id="message" rows="2" placeholder="Write your message"></textarea>
+                <button type="submit">Submit</button>
+            </form>
+        </section>
+        </main>
+        <footer>
+            <h3>PRODUCT & SERVICE HUB</h3>
+            <p>Quality Products | Professional Services | Better Experience</p>
+            <p>© 2026 Product & Service Hub. All Rights Reserved.</p>
+            <p>Designed using HTML5 and CSS3.</p>
+        </footer>
+</body>
+</html>
