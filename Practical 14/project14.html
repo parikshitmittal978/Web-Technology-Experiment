@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Foodie Paradise - Delicious food, fresh ingredients and amazing flavours.">
+<title>Foodie Paradise | Restaurant Menu</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        scroll-behavior: smooth;
+    }
+    body {
+        background: #fffaf4;
+        color: #292321;
+    }
+    header {
+        background: #241713;
+        color: white;
+        padding: 18px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .logo {
+        font-size: 27px;
+        font-weight: 800;
+        color: #ffb347;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    nav a:hover {
+        color: #ffb347;
+    }
+    .hero {
+        min-height: 370px;
+        background: linear-gradient(90deg, rgba(30,17,12,.92), rgba(30,17,12,.25)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        padding: 50px 9%;
+        color: white;
+    }
+    .hero-content {
+        max-width: 600px;
+    }
+    .hero h1 {
+        font-size: clamp(36px, 6vw, 57px);
+        line-height: 1.1;
+        margin-bottom: 17px;
+    }
+    .hero h1 span {
+        color: #ffb347;
+    }
+    .hero p {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+    .btn {
+        display: inline-block;
+        background: #e86b25;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .btn:hover {
+        background: #bd4e13;
+    }
+    .features {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        background: #fff0dc;
+        padding: 23px 5%;
+        text-align: center;
+    }
+    .feature {
+        flex: 1 1 150px;
+        font-weight: 700;
+        color: #57321e;
+    }
+    .feature span {
+        display: block;
+        font-size: 25px;
+        margin-bottom: 5px;
+    }
+    section {
+        padding: 40px 7%;
+    }
+    .section-title {
+        text-align: center;
+        margin-bottom: 27px;
+    }
+    .section-title h2 {
+        font-size: 31px;
+        color: #713719;
+        margin-bottom: 7px;
+    }
+    .section-title p {
+        color: #777;
+        font-size: 14px;
+    }
+    .category-list {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .category {
+        background: #fff0dc;
+        border: 1px solid #f0d1ad;
+        padding: 9px 20px;
+        border-radius: 25px;
+        font-weight: 600;
+        color: #733e1c;
+    }
+    .menu-grid {
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        flex-wrap: wrap;
+        gap: 22px;
+    }
+    .food-card {
+        flex: 1 1 250px;
+        max-width: 340px;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(50, 25, 10, .10);
+        transition: transform .3s, box-shadow .3s;
+        display: flex;
+        flex-direction: column;
+    }
+    .food-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px rgba(50, 25, 10, .18);
+    }
+    .food-card img {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+    }
+    .food-info {
+        padding: 17px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    .food-info h3 {
+        color: #482616;
+        margin-bottom: 8px;
+        font-size: 19px;
+    }
+    .food-info p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.6;
+        flex: 1;
+    }
+    .food-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    .price {
+        color: #d95e1d;
+        font-size: 19px;
+        font-weight: 800;
+    }
+    .tag {
+        background: #fff0dc;
+        color: #a34b18;
+        padding: 5px 9px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: bold;
+    }
+    .offer {
+        background: linear-gradient(120deg, #692d16, #b44e20);
+        color: white;
+        padding: 35px 8%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .offer h2 {
+        font-size: 29px;
+        margin-bottom: 8px;
+    }
+    .offer p {
+        line-height: 1.6;
+    }
+    .offer .btn {
+        background: #ffb347;
+        color: #382014;
+    }
+    .about {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        background: #fff3e5;
+    }
+    .about-image {
+        flex: 1 1 280px;
+    }
+    .about-image img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+    .about-content {
+        flex: 1 1 280px;
+    }
+    .about-content h2 {
+        color: #713719;
+        font-size: 29px;
+        margin-bottom: 15px;
+    }
+    .about-content p {
+        color: #665a52;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+    .contact {
+        background: #302019;
+        color: white;
+    }
+    .contact .section-title h2 {
+        color: #ffb347;
+    }
+    .contact-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+    .contact-box {
+        flex: 1 1 220px;
+        padding: 15px;
+        background: #432d23;
+        border-radius: 10px;
+    }
+    .contact-box h3 {
+        color: #ffb347;
+        margin-bottom: 12px;
+    }
+    .contact-box p {
+        color: #eee0d5;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+    .enquiry {
+        background: #fff0dc;
+        padding: 38px 7%;
+    }
+    .enquiry form {
+        max-width: 650px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+    }
+    .enquiry input,
+    .enquiry select,
+    .enquiry textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddc3a8;
+        border-radius: 7px;
+        font-size: 14px;
+        background: white;
+    }
+    .enquiry textarea {
+        resize: vertical;
+        min-height: 85px;
+    }
+    .enquiry button {
+        background: #d95e1d;
+        color: white;
+        border: none;
+        padding: 13px;
+        border-radius: 7px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .enquiry button:hover {
+        background: #a94312;
+    }
+    footer {
+        background: #1e120e;
+        color: #ddd;
+        text-align: center;
+        padding: 19px;
+        font-size: 13px;
+    }
+    @media (max-width: 850px) {
+        header {
+            justify-content: center;
+        }
+        nav {
+            justify-content: center;
+        }
+        .food-card {
+            flex-basis: 42%;
+        }
+    }
+
+    @media (max-width: 550px) {
+        header {
+            flex-direction: column;
+        }
+        nav {
+            gap: 13px;
+        }
+        nav a {
+            font-size: 12px;
+        }
+        .hero {
+            min-height: 330px;
+            padding: 35px 7%;
+        }
+        .food-card {
+            flex-basis: 100%;
+            max-width: 100%;
+        }
+        section {
+            padding: 32px 5%;
+        }
+        .offer {
+            text-align: center;
+            justify-content: center;
+        }
+    }
+    @media print {
+        @page {
+            size: A4;
+            margin: 10mm;
+        }
+        body {
+            background: white;
+            font-size: 10px;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+        }
+        header {
+            padding: 10px 4%;
+        }
+        .hero {
+            min-height: 190px;
+            padding: 20px 5%;
+        }
+        .hero h1 {
+            font-size: 30px;
+        }
+        section {
+            padding: 18px 4%;
+        }
+        .food-card {
+            flex: 1 1 28%;
+            max-width: none;
+            box-shadow: none;
+            break-inside: avoid;
+        }
+        .food-card img {
+            height: 95px;
+        }
+        .food-info {
+            padding: 9px;
+        }
+        .food-info h3 {
+            font-size: 13px;
+        }
+        .food-info p {
+            font-size: 10px;
+        }
+        .features {
+            padding: 12px;
+        }
+        .offer {
+            padding: 18px 5%;
+        }
+        .about-image img {
+            height: 150px;
+        }
+        .enquiry {
+            padding: 15px 5%;
+        }
+        .enquiry input,
+        .enquiry select,
+        .enquiry textarea {
+            padding: 7px;
+        }
+        .enquiry textarea {
+            min-height: 45px;
+        }
+        nav a {
+            font-size: 10px;
+        }
+        a {
+            text-decoration: none;
+        }
+    }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">🍽 Foodie Paradise</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#offers">Offers</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#enquiry">Enquiry</a>
+        </nav>
+    </header>
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Good Food. <span>Good Mood.</span></h1>
+            <p>
+                Discover delicious flavours, freshly prepared meals and unforgettable dining experiences. Your favourite food is just one click away!
+            </p>
+            <a href="#menu" class="btn">Explore Our Menu</a>
+        </div>
+    </div>
+    <div class="features">
+        <div class="feature">
+            <span>🥗</span>
+            Fresh Ingredients
+        </div>
+        <div class="feature">
+            <span>👨‍🍳</span>
+            Expert Chefs
+        </div>
+        <div class="feature">
+            <span>🚚</span>
+            Fast Service
+        </div>
+        <div class="feature">
+            <span>⭐</span>
+            Great Taste
+        </div>
+    </div>
+    <section id="menu">
+        <div class="section-title">
+            <h2>Our Delicious Menu</h2>
+            <p>Freshly prepared dishes made with love and quality ingredients.</p>
+        </div>
+        <div class="category-list">
+            <div class="category">🍕 Starters</div>
+            <div class="category">🍔 Fast Food</div>
+            <div class="category">🍛 Main Course</div>
+            <div class="category">🥤 Beverages</div>
+            <div class="category">🍰 Desserts</div>
+        </div>
+        <div class="menu-grid">
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700" alt="Cheese burger">
+                <div class="food-info">
+                    <h3>Classic Cheese Burger</h3>
+                    <p>Juicy vegetable patty, fresh lettuce, cheese and delicious special sauce.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹149</span>
+                        <span class="tag">BESTSELLER</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-157 pizza-300x200.jpg" alt="Pizza" onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700'">
+                <div class="food-info">
+                    <h3>Italian Cheese Pizza</h3>
+                    <p>Freshly baked pizza topped with mozzarella cheese, herbs and vegetables.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹249</span>
+                        <span class="tag">POPULAR</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Pepperoni style pizza">
+                <div class="food-info">
+                    <h3>Farmhouse Pizza</h3>
+                    <p>A delicious combination of capsicum, onion, tomato and cheese.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹279</span>
+                        <span class="tag">VEG SPECIAL</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=700" alt="Noodles">
+                <div class="food-info">
+                    <h3>Hakka Noodles</h3>
+                    <p>Chinese-style noodles tossed with crunchy vegetables and sauces.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹129</span>
+                        <span class="tag">CHEF'S PICK</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Indian meal">
+                <div class="food-info">
+                    <h3>Special Indian Thali</h3>
+                    <p>A complete meal with seasonal vegetables, dal, rice, roti and salad.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹199</span>
+                        <span class="tag">FULL MEAL</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700" alt="Paneer curry">
+                <div class="food-info">
+                    <h3>Paneer Butter Masala</h3>
+                    <p>Soft paneer cubes cooked in a rich, creamy tomato-based gravy.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹229</span>
+                        <span class="tag">VEG FAVOURITE</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700" alt="Chocolate milkshake">
+                <div class="food-info">
+                    <h3>Chocolate Milkshake</h3>
+                    <p>Thick and creamy chocolate milkshake topped with chocolate flavour.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹99</span>
+                        <span class="tag">REFRESHING</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700" alt="Ice cream">
+                <div class="food-info">
+                    <h3>Vanilla Ice Cream</h3>
+                    <p>Classic creamy vanilla ice cream served with delicious toppings.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹79</span>
+                        <span class="tag">DESSERT</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=700" alt="Restaurant special food">
+                <div class="food-info">
+                    <h3>Chef's Special Platter</h3>
+                    <p>A special combination of restaurant favourites prepared for food lovers.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹299</span>
+                        <span class="tag">SPECIAL</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section id="extra-menu">
+        <div class="section-title">
+            <h2>More Delicious Choices</h2>
+            <p>Explore more favourites from Foodie Paradise!</p>
+        </div>
+        <div class="menu-grid">
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=700"
+                    alt="Crispy sandwich">
+                <div class="food-info">
+                    <h3>Crispy Club Sandwich</h3>
+                    <p>Fresh vegetables, cheese and creamy sauce served between toasted bread.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹129</span>
+                        <span class="tag">NEW ITEM</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=700"
+                    alt="Delicious ramen">
+                <div class="food-info">
+                    <h3>Special Veg Noodles</h3>
+                    <p>Hot noodles mixed with fresh vegetables and our special restaurant sauce.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹159</span>
+                        <span class="tag">CHEF'S CHOICE</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700"
+                    alt="Chocolate brownie">
+                <div class="food-info">
+                    <h3>Chocolate Brownie</h3>
+                    <p>Rich chocolate brownie served as a delicious sweet treat.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹119</span>
+                        <span class="tag">DESSERT</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section style="background:#fff0dc; text-align:center;">
+        <div class="section-title">
+            <h2>Special Food Combos</h2>
+            <p>Enjoy more flavours with our delicious combinations.</p>
+        </div>
+        <div class="menu-grid">
+            <article class="food-card">
+                <div class="food-info">
+                    <h3>🍔 Burger Combo</h3>
+                    <p>Classic burger + French fries + cold drink.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹249</span>
+                        <span class="tag">COMBO 1</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <div class="food-info">
+                    <h3>🍕 Pizza Combo</h3>
+                    <p>Medium pizza + garlic bread + refreshing drink.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹349</span>
+                        <span class="tag">COMBO 2</span>
+                    </div>
+                </div>
+            </article>
+            <article class="food-card">
+                <div class="food-info">
+                    <h3>🍛 Indian Meal Combo</h3>
+                    <p>Paneer curry + 2 butter rotis + rice + salad.</p>
+                    <div class="food-bottom">
+                        <span class="price">₹279</span>
+                        <span class="tag">COMBO 3</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <div class="offer" id="offers">
+        <div>
+            <h2>🎉 Weekend Food Festival!</h2>
+            <p>Enjoy exciting savings on selected menu favourites.<br>
+            Great food and great moments are waiting for you.</p>
+        </div>
+        <a href="#menu" class="btn">View Menu</a>
+    </div>
+    <section class="about" id="about">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900" alt="Restaurant dining experience">
+        </div>
+        <div class="about-content">
+            <h2>About Foodie Paradise</h2>
+            <p>
+                Foodie Paradise is a modern restaurant concept created for people who love delicious food and memorable dining. We believe that every meal should be a wonderful experience.
+            </p>
+            <p>
+                Our menu brings together popular Indian dishes, fast food,refreshing drinks and tempting desserts. We focus on quality ingredients, great service and customer satisfaction.
+            </p>
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>Contact & Visit Us</h2>
+            <p>We would love to serve you!</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h3>📍 Our Location</h3>
+                <p>Foodie Paradise Restaurant<br>
+                Chandigarh, India</p>
+            </div>
+            <div class="contact-box">
+                <h3>📞 Contact Details</h3>
+                <p>Phone: +91 98765 43210<br>
+                Email: info@foodieparadise.com</p>
+            </div>
+            <div class="contact-box">
+                <h3>⏰ Opening Hours</h3>
+                <p>Monday – Friday: 10 AM – 10 PM<br>
+                Saturday – Sunday: 10 AM – 11 PM</p>
+            </div>
+        </div>
+    </section>
+    <section class="enquiry" id="enquiry">
+        <div class="section-title">
+            <h2>Book a Table</h2>
+            <p>Send us your details for a table enquiry.</p>
+        </div>
+        <form action="#" method="post">
+            <input type="text" placeholder="Enter Your Full Name" required>
+            <input type="tel" placeholder="Enter Your Phone Number" required>
+            <select required>
+                <option value="">Select Number of Guests</option>
+                <option>1 Person</option>
+                <option>2 People</option>
+                <option>3 People</option>
+                <option>4 People</option>
+                <option>5 or More People</option>
+            </select>
+            <input type="date" required>
+            <button type="submit">Submit Enquiry</button>
+        </form>
+    </section>
+    <footer>
+        <p>© 2026 Foodie Paradise | Designed with ❤️ for Food Lovers</p>
+        <p>Fresh Food • Great Taste • Happy Moments</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Aim: Develop a responsive food menu or product catalogue using CSS Flexbox for
+alignment, spacing, direction, wrapping, and sizing.
+
+Objective: 
+To design and develop a responsive food menu or product catalogue using CSS Flexbox properties for alignment, spacing, direction, wrapping, and sizing to organize items effectively and create an attractive, flexible, and user-friendly webpage across different screen sizes.
