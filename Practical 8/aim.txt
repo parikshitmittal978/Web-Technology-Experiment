@@ -1,0 +1,5 @@
+Aim: Prepare an online college course webpage using suitable meta tags, favicon, page title,
+semantic elements, headings, and basic SEO practices.
+
+Objective: 
+To design and develop an online college course webpage using HTML5 meta tags, favicon, page title, semantic elements, and proper heading structure while applying basic SEO practices to improve webpage organization, accessibility, and search engine visibility.
