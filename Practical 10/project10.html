@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Accessible student portal with dashboard, courses, results, notices and a support form">
+<meta name="author" content="Campus Student Portal">
+<title>Student Portal - Dashboard, Courses, Results and Support</title>
+</head>
+<body >
+<header>
+<h1>Campus Student Portal</h1>
+<nav >
+<p><a href="#dashboard">Dashboard</a> | <a href="#courses">Courses</a> | <a href="#results">Results</a> | <a href="#notices">Notices</a> | <a href="#support">Support</a></p>
+</nav>
+<hr>
+<table role="presentation" width="100%">
+    <img src="Chitkara University Portrait.png" align="right" width="160">
+<dl>
+<dt>Signed in as</dt><dd><strong>Student</strong></dd>
+<dt>Roll number</dt><dd><strong>21CS1045</strong></dd>
+<dt>Programme</dt><dd>B.Tech Computer Science, Semester 5</dd>
+</dl>
+</tr>
+</table>
+<hr>
+</header>
+<main id="main-content" tabindex="-1">
+<section id="dashboard" aria-labelledby="dashboard-heading">
+<h2 id="dashboard-heading">Dashboard</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<caption>Academic summary</caption>
+<thead>
+<tr><th scope="col"><abbr title="Cumulative Grade Point Average">CGPA</abbr></th><th scope="col">Attendance</th><th scope="col">Courses</th><th scope="col">Backlogs</th><th scope="col">Fee Status</th><th scope="col">Hostel</th></tr>
+</thead>
+<tbody>
+<tr><td>8.4 out of 10</td><td><meter min="0" max="100" low="75" high="90" optimum="100" value="92" aria-label="Overall attendance 92 percent">92%</meter> 92%</td><td>5</td><td>0</td><td>Paid</td><td>Allotted</td></tr>
+</tbody>
+</table>
+<h3 id="subjects-heading">My Subjects</h3>
+<table border="1" cellpadding="4" cellspacing="0" aria-labelledby="subjects-heading">
+<caption>Current semester subjects and attendance</caption>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Subject</th><th scope="col">Faculty</th><th scope="col">Type</th><th scope="col">Room</th><th scope="col">Attendance</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">CS301</th><td>Web Technologies</td><td>Dr. Sharma</td><td>Theory</td><td>A-101</td><td><meter min="0" max="100" low="75" high="90" optimum="100" value="94" aria-label="Web Technologies attendance 94 percent">94%</meter> 94%</td></tr>
+<tr><th scope="row">CS302</th><td>Database Systems</td><td>Prof. Mehta</td><td>Theory</td><td>A-102</td><td><meter min="0" max="100" low="75" high="90" optimum="100" value="90" aria-label="Database Systems attendance 90 percent">90%</meter> 90%</td></tr>
+<tr><th scope="row">CS303</th><td>Operating Systems</td><td>Dr. Kaur</td><td>Lab</td><td>Lab-2</td><td><meter min="0" max="100" low="75" high="90" optimum="100" value="91" aria-label="Operating Systems attendance 91 percent">91%</meter> 91%</td></tr>
+</tbody>
+</table>
+</section>
+<hr>
+<section id="courses" aria-labelledby="courses-heading">
+<h2 id="courses-heading">Courses</h2>
+<p id="courses-help">Tick the courses you want, then choose Enroll Selected.</p>
+<form>
+<fieldset>
+<legend>Select courses to enroll in</legend>
+<table border="1" cellpadding="4" cellspacing="0">
+<caption>Courses open for enrollment</caption>
+<thead>
+<tr><th scope="col">Select</th><th scope="col">Code</th><th scope="col">Course Name</th><th scope="col">Faculty</th><th scope="col">Type</th><th scope="col">Seats Left</th><th scope="col">Credits</th></tr>
+</thead>
+<tbody>
+<tr><td><input type="checkbox" id="c1" name="course" value="CS101" aria-label="Select CS101 Introduction to Programming"></td><th scope="row"><label for="c1">CS101</label></th><td>Introduction to Programming</td><td>Dr. Rao</td><td>Core</td><td>12</td><td>4</td></tr>
+<tr><td><input type="checkbox" id="c2" name="course" value="MA110" aria-label="Select MA110 Discrete Mathematics"></td><th scope="row"><label for="c2">MA110</label></th><td>Discrete Mathematics</td><td>Prof. Gill</td><td>Elective</td><td>15</td><td>3</td></tr>
+</tbody>
+</table>
+</fieldset>
+<p><button type="submit">Enroll Selected</button> <button type="reset">Clear Selection</button></p>
+</form>
+</section>
+<hr>
+<section id="results" aria-labelledby="results-heading">
+<h2 id="results-heading">Results</h2>
+<table border="1" cellpadding="4" cellspacing="0">
+<caption>Semester 5 examination results</caption>
+<thead>
+<tr><th scope="col">Code</th><th scope="col">Subject</th><th scope="col">Credits</th><th scope="col">Marks</th><th scope="col">Grade</th><th scope="col">Result</th><th scope="col">Remarks</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">CS301</th><td>Web Technologies</td><td>4</td><td>88 out of 100</td><td>A</td><td>Pass</td><td>Excellent</td></tr>
+<tr><th scope="row">CS302</th><td>Database Systems</td><td>4</td><td>81 out of 100</td><td>A minus</td><td>Pass</td><td>Very Good</td></tr>
+<tr><th scope="row">CS303</th><td>Operating Systems</td><td>3</td><td>76 out of 100</td><td>B plus</td><td>Pass</td><td>Good</td></tr>
+</tbody>
+</table>
+</section>
+<hr>
+<section id="notices" aria-labelledby="notices-heading">
+<h2 id="notices-heading">Notices</h2>
+<ul>
+<li><strong>Exam schedule released</strong> (<time datetime="2026-10-12">12 Oct 2026</time>): check your timetable.</li>
+<li><strong>Library timing extended</strong> (<time datetime="2026-10-10">10 Oct 2026</time>): open until <time datetime="21:00">9:00 PM</time>.</li>
+</ul>
+</section>
+<hr>
+<section id="support" aria-labelledby="support-heading">
+<h2 id="support-heading">Support and Feedback</h2>
+<p id="required-note"><small>Fields marked <abbr title="required">*</abbr> are required.</small></p>
+<table role="presentation">
+<tr>
+<td valign="top">
+<form>
+<fieldset>
+<legend>Send us your query</legend>
+<p><label for="name">Full name <abbr title="required">*</abbr></label><br><input type="text" id="name" name="name" minlength="3" maxlength="60" autocomplete="name" placeholder="Your full name" required ></p>
+<p><label for="email">College email <abbr title="required">*</abbr></label><br><input type="email" id="email" name="email" maxlength="80" autocomplete="email" spellcheck="false" placeholder="name@college.edu" required ><br><small id="email-hint">Use your college email address.</small></p>
+<p><label for="contact">Contact No. <abbr title="required">*</abbr></label><br><input type="contact" id="contact" name="contact" maxlength="10" autocomplete="contact" placeholder="26524xxxxx" required></p>
+<p><label for="category">Category <abbr title="required">*</abbr></label><br>
+<select id="category" name="category" required aria-required="true">
+<option value="">Select a category</option>
+<option value="academic">Academic</option>
+<option value="fees">Fees</option>
+<option value="technical">Technical issue</option>
+</select></p>
+<p><label for="message">Message <abbr title="required">*</abbr></label><br><textarea id="message" name="message" rows="3" cols="35" minlength="10" maxlength="500" placeholder="Describe your query" required aria-required="true" aria-describedby="message-hint"></textarea><br><small id="message-hint">Write between 10 and 500 characters.</small></p>
+</fieldset>
+<p><button type="submit">Submit feedback</button> <button type="reset">Clear form</button></p>
+</form>
+</td>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-KacNw6o96jYFsgihoBkaJakcg78KiNonFZwtIZ4Ovg&s=10" align="right" width="250">
+</tr>
+</table>
+</section>
+</main>
+<hr>
+<footer>
+<address>Help: <a href="mailto:chitkarauniversity.edu.in">chitkarauniversity.edu.in</a></address>
+<p><small> 2026 Campus Student Portal</small></p>
+</footer>
+</body>
+</html>
