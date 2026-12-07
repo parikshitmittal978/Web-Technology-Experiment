@@ -1,0 +1,5 @@
+Aim: Enhance the student registration form by implementing HTML5 validation using
+required, pattern, min, max, minlength, maxlength, email, and other appropriate
+attributes.
+
+Objective: To enhance the student registration form by implementing HTML5 form validation attributes such as required, pattern, min, max, minlength, maxlength, and type="email" to ensure accurate, complete, and valid student information is submitted.
