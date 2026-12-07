@@ -1,0 +1,4 @@
+Aim: Create a basic HTML5 webpage for a personal profile demonstrating the HTML5  document structure, headings, paragraphs, text formatting, comments and hyperlinks.  
+
+Objective:
+To create a basic personal profile webpage using HTML5 and understand the use of HTML5 document structure, headings, paragraphs, text formatting tags, comments, and hyperlinks for presenting personal information effectively.
