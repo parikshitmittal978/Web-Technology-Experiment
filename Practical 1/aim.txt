@@ -1,0 +1,4 @@
+Aim: Explain Client–Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
+
+Objective:
+To design and develop a basic personal profile webpage using HTML5 by implementing the standard document structure, headings, paragraphs, text formatting tags, HTML comments, and hyperlinks to present personal information in a simple and organized manner.
