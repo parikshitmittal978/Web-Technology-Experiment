@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Advanced CSS Selectors, Specificity & Inheritance</title>
+  <style>
+    :root {
+      --navy-900: #0f172a;
+      --blue-800: #1e3a8a;
+      --blue-600: #2563eb;
+      --amber-500: #f59e0b;
+      --emerald-700: #047857;
+      --slate-900: #1e293b;
+      --slate-600: #475569;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+      color: var(--slate-900); 
+      line-height: 1.55; 
+      background-color: var(--slate-100);
+      padding: 1.25rem;
+    }
+    :is(h1, h2, h3) {
+      line-height: 1.25;
+      font-weight: 700;
+    }
+    :where(ul, ol) {
+      margin-left: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+    p {
+      margin-bottom: 0.55rem;
+    }
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: #f1f5f9;
+      color: #b45309;
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th {
+      background-color: var(--blue-800);
+      color: #ffffff;
+      font-size: 0.84rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    tbody tr:hover:not(.locked-row) {
+      background-color: #eff6ff;
+    }
+    #profile-wrapper {
+      max-width: 1020px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+    }
+    #student-banner {
+      background: linear-gradient(125deg, var(--navy-900) 0%, var(--blue-800) 70%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 1.65rem 2rem;
+      border-bottom: 5px solid var(--amber-500);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap; 
+      gap: 1.5rem;
+    }
+    #student-banner > div:first-child {
+      flex: 1;
+    }
+    #quick-nav {
+      background-color: var(--navy-900);
+      padding: 0.65rem 2rem;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #334155;
+    }
+    #priority-status {
+      background-color: #dcfce7;
+      color: #166534;
+      border-left: 5px solid #15803d;
+    }
+    .profile-section {
+      padding: 1.3rem 2rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .avatar-ring {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      margin-left: auto; 
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: var(--navy-900);
+      font-size: 1.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+    .badge {
+      display: inline-block;
+      background-color: #e0e7ff;
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin: 0 0.35rem 0.35rem 0;
+    }
+    .status-banner {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-left: 5px solid #dc2626;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      margin-bottom: 0.85rem;
+    }
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .info-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+    }
+    .info-box:has(input[readonly]) {
+      border-left: 4px solid var(--blue-600);
+    }
+    a[target="_blank"] {
+      color: var(--blue-600);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    a[target="_blank"]::after {
+      content: " ↗";
+      font-size: 0.85em;
+    }
+    a[href^="mailto:"] {
+      color: var(--emerald-700);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--emerald-700);
+    }
+    a[href$=".pdf"]::before {
+      content: "[PDF] ";
+      color: #dc2626;
+      font-weight: 800;
+      font-size: 0.8em;
+    }
+    span[data-grade="A+"] {
+      background-color: #059669;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    span[data-grade="A"] {
+      background-color: var(--blue-600);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    span[data-tags] {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 1px;
+    }
+    span[data-tags~="core"] {
+      font-weight: 600;
+    }
+    input[readonly] {
+      background-color: #e2e8f0;
+      border: 1px solid #94a3b8;
+      color: #334155;
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+    #student-banner p {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0;
+    }
+    #quick-nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    #quick-nav a:hover {
+      color: var(--amber-500);
+    }
+    .profile-section > h2 {
+      font-size: 1.15rem;
+      color: var(--navy-900);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+    .profile-section > h2::before {
+      content: "▪ ";
+      color: var(--blue-600);
+    }
+    .profile-section > h2 + p {
+      font-style: italic;
+      color: var(--slate-600);
+      font-size: 0.93rem;
+    }
+    .cert-heading ~ li {
+      list-style-type: square;
+      margin-bottom: 0.3rem;
+    }
+    .badge.highlight {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid var(--amber-500);
+    }
+    .inheritance-demo {
+      color: #6d28d9;
+      border: 2px solid #6d28d9;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      background-color: #faf5ff;
+    }
+    .force-border-inherit {
+      border: inherit;
+      padding: 0.55rem 0.75rem;
+      margin-top: 0.45rem;
+      background-color: #ffffff;
+      border-radius: 4px;
+    }
+    .reset-color-initial {
+      color: initial;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-bottom: 0;
+    }
+    #profile-footer {
+      background-color: var(--navy-900);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.85rem;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      #quick-nav { display: none; }
+      #profile-wrapper { box-shadow: none; border: none; }
+      .profile-section { padding: 0.95rem 1.25rem; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="profile-wrapper">
+    <header id="student-banner">
+      <div>
+        <h1 style="font-size: 1.85rem; letter-spacing: 1px;">PARIKSHIT MITTAL</h1>
+        <p>Bachelor of Engineering in Computer Science &amp; Engineering (BE-CSE) | Semester 1 | Section G12 (Cluster i-Alpha)</p>
+        <p>Chitkara University, Punjab | Residential Campus: Armstrong Boys Hostel</p>
+      </div>
+      <div class="avatar-ring" title="Student Initials">PM</div>
+    </header>
+    <nav id="quick-nav">
+      <a href="#identity">1. Identity &amp; Attributes</a>
+      <a href="#academics">2. Coursework &amp; Grades</a>
+      <a href="#skills">3. Skills &amp; Combined Selectors</a>
+      <a href="#specificity-lab">4. Specificity &amp; Inheritance</a>
+      <a href="#cascade-rules">5. Cascade &amp; Best Practices</a>
+    </nav>
+    <section id="identity" class="profile-section">
+      <h2>1. Academic Identity &amp; Attribute Selectors</h2>
+      <p>Demonstrating <strong>Element</strong>, <strong>Class</strong>, relational <code>:has()</code>, and <strong>Attribute Selectors</strong> (<code>[readonly]</code>, <code>[href^="mailto:"]</code>, <code>[target="_blank"]</code>, <code>[href$=".pdf"]</code>).</p>
+      <div class="grid-two">
+        <div class="info-box">
+          <label for="roll-no"><strong>University Registration ID (<code>input[readonly]</code>):</strong></label>
+          <input id="roll-no" type="text" value="261099XXXX — BE-CSE (2026–2030)" readonly>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;"><strong>Date of Birth:</strong> July 9, 2008 | <strong>Status:</strong> Active Full-Time</p>
+        </div>
+        <div class="info-box">
+          <p><strong>Official Email (<code>a[href^="mailto:"]</code>):</strong>
+            <a href="mailto:parikshit.cse26@chitkara.edu.in">parikshit.cse26@chitkara.edu.in</a>
+          </p>
+          <p style="margin-bottom: 0;"><strong>Links (<code>[target="_blank"]</code> &amp; <code>[href$=".pdf"]</code>):</strong><br>
+            <a href="https://github.com" target="_blank">GitHub Profile</a> &nbsp;|&nbsp;
+            <a href="#syllabus.pdf">Semester Syllabus</a>
+          </p>
+        </div>
+      </div>
+    </section>
+    <br>
+    <section id="academics" class="profile-section">
+      <h2>2. Semester Coursework &amp; Evaluation</h2>
+      <p>Demonstrating presence attribute selector <code>span[data-tags]</code> (underlining all subjects), token-matching <code>[data-tags~="core"]</code>, exact match <code>[data-grade="A+"]</code>, and <code>tr:nth-child(even)</code>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject Title</th>
+            <th>Key Technical Topics</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CS101</strong></td>
+            <td><span data-tags="core programming">Programming in C &amp; Problem Solving</span></td>
+            <td>Nested Loops, Pointers, Arrays, Pattern Logic, Dynamic Memory</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>CS102</strong></td>
+            <td><span data-tags="core web">Web Technologies &amp; UI/UX Design</span></td>
+            <td>HTML5 Semantics, CSS Selectors, Specificity, Cascade &amp; Wireframing</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>MA101</strong></td>
+            <td><span data-tags="core math">Engineering Mathematics &amp; Linear Algebra</span></td>
+            <td>Matrix Rank, Eigenvalues, Characteristic Equations, Cayley-Hamilton</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>CS105</strong></td>
+            <td><span data-tags="core algorithms">Data Structures &amp; Algorithm Design</span></td>
+            <td>Time &amp; Space Complexity, Recursion, Sorting, Searching Techniques</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>AI104</strong></td>
+            <td><span data-tags="elective ai">Foundations of AI &amp; Data Science</span></td>
+            <td>Prompt Engineering, Agentic Workflows, Supervised Learning Models</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="skills" class="profile-section">
+      <h2>3. Technical Skills &amp; Combined Selectors</h2>
+      <p>Demonstrating <strong>Compound Class</strong> (<code>.badge.highlight</code>), <strong>Child</strong> (<code>&gt;</code>), <strong>Adjacent Sibling</strong> (<code>+</code>), and <strong>General Sibling</strong> (<code>~</code>) combinators.</p>
+      <div style="margin-bottom: 0.65rem;">
+        <span class="badge highlight">C Programming</span>
+        <span class="badge highlight">HTML5 &amp; CSS3</span>
+        <span class="badge">Linear Algebra</span>
+        <span class="badge">UI/UX Prototyping</span>
+        <span class="badge">Microsoft Azure</span>
+        <span class="badge">AI &amp; Data Science</span>
+        <span class="badge">HTTP &amp; Browser DevTools</span>
+      </div>
+    </section>
+    <br>
+    <section id="specificity-lab" class="profile-section">
+      <h2>4. Live Lab: Specificity Hierarchy &amp; Inheritance</h2>
+      <p>How CSS resolves conflicting rules using specificity weights <code>(Inline, ID, Class/Attr/Pseudo-class, Element/Pseudo-element)</code> and passes inherited properties.</p>
+      <div id="priority-status" class="status-banner">
+        <strong>Specificity Winner:</strong> This banner carries both <code>class="status-banner"</code> (red, weight <code>0,0,1,0</code>) and <code>id="priority-status"</code> (green, weight <code>0,1,0,0</code>). Even though <code>.status-banner</code> appears later in CSS, the ID selector wins because <code>100 &gt; 10</code>.
+      </div>
+      <div class="grid-two">
+        <div class="inheritance-demo">
+          <strong>Parent (<code>.inheritance-demo</code>):</strong> Sets <code>color: #6d28d9</code> (inherited automatically) and <code>border: 2px solid #6d28d9</code> (not inherited by default).
+          <div class="force-border-inherit">
+            <strong>Child 1 (<code>border: inherit</code>):</strong> Explicitly inherits parent's purple border + text color.
+            <p class="reset-color-initial">
+              Child 2 (<code>color: initial</code>): Resets inherited purple text back to browser default black.
+            </p>
+          </div>
+        </div>
+        <table style="margin-top: 0;">
+          <thead>
+            <tr>
+              <th>Selector</th>
+              <th>Weight</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>style="..."</code> (Inline)</td>
+              <td><code>1, 0, 0, 0</code></td>
+              <td>1st (Highest)</td>
+            </tr>
+            <tr>
+              <td><code>#student-banner p</code></td>
+              <td><code>0, 1, 0, 1</code></td>
+              <td>2nd</td>
+            </tr>
+            <tr>
+              <td><code>#priority-status</code> (ID)</td>
+              <td><code>0, 1, 0, 0</code></td>
+              <td>3rd</td>
+            </tr>
+            <tr>
+              <td><code>.badge.highlight</code></td>
+              <td><code>0, 0, 2, 0</code></td>
+              <td>4th</td>
+            </tr>
+            <tr>
+              <td><code>.badge</code> / <code>[data-grade]</code></td>
+              <td><code>0, 0, 1, 0</code></td>
+              <td>5th</td>
+            </tr>
+            <tr>
+              <td><code>body</code>, <code>p</code> / <code>:where()</code></td>
+              <td><code>0,0,0,1</code> / <code>0,0,0,0</code></td>
+              <td>6th (Lowest)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="cascade-rules" class="profile-section" style="border-bottom: none;">
+      <h2>5. Cascade Resolution &amp; Selector Engineering Rules</h2>
+      <p>The three-step algorithm browsers execute whenever multiple CSS declarations target the same DOM element:</p>
+      <div class="grid-two">
+        <div class="info-box">
+          <h3 style="font-size: 0.98rem; color: var(--blue-800); margin-bottom: 0.4rem;">Cascade Priority Order (Highest to Lowest)</h3>
+          <ol style="margin-bottom: 0; font-size: 0.9rem;">
+            <li><strong>Importance (<code>!important</code>):</strong> Overrides normal author declarations regardless of selector weight.</li>
+            <li><strong>Specificity Score:</strong> Compares <code>ID</code> count first, then <code>Class/Attribute/Pseudo-class</code>, then <code>Element</code> count.</li>
+            <li><strong>Source Order (Tie-Breaker):</strong> When two selectors have identical specificity (e.g., two classes), the rule defined later in CSS wins.</li>
+          </ol>
+        </div>
+        <div class="info-box">
+          <h3 style="font-size: 0.98rem; color: var(--blue-800); margin-bottom: 0.4rem;">Inherited vs. Non-Inherited Properties</h3>
+          <ul style="margin-bottom: 0; font-size: 0.9rem;">
+            <li><strong>Naturally Inherited:</strong> <code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>text-align</code>, <code>visibility</code>.</li>
+            <li><strong>Non-Inherited (Box Model):</strong> <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>, <code>width</code>, <code>height</code>, <code>display</code>.</li>
+            <li><strong>Explicit Control Keywords:</strong> <code>inherit</code> forces inheritance from parent; <code>initial</code> resets to CSS spec default; <code>unset</code> acts as <code>inherit</code> for inherited properties and <code>initial</code> otherwise.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="selector-reference" class="profile-section" style="border-bottom: none; border-top: 1px solid var(--slate-200);">
+      <h2>6. Selector Syntax &amp; Inheritance Quick Reference</h2>
+      <p>Summary of combinator symbols, attribute matching operators, and inheritance behaviors used across this profile:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Syntax / Keyword</th>
+            <th>Behavior &amp; Resolution Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Combinators</strong></td>
+            <td><code>A B</code>, <code>A &gt; B</code>, <code>A + B</code>, <code>A ~ B</code></td>
+            <td>Matches any descendant (<code>space</code>), direct child (<code>&gt;</code>), immediately following sibling (<code>+</code>), or any following sibling (<code>~</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Attribute Operators</strong></td>
+            <td><code>[attr]</code>, <code>[attr="val"]</code>, <code>[attr^="val"]</code>, <code>[attr$="val"]</code>, <code>[attr~="val"]</code></td>
+            <td>Matches by attribute presence, exact value, prefix (<code>^=</code>), suffix (<code>$=</code>), or whitespace-separated token (<code>~=</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Inheritance Control</strong></td>
+            <td><code>inherit</code>, <code>initial</code>, <code>unset</code>, <code>revert</code></td>
+            <td><code>inherit</code> copies parent's computed value; <code>initial</code> applies CSS specification default; <code>revert</code> restores browser user-agent stylesheet value.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <footer id="profile-footer">
+      Student Profile Webpage | Complete Demonstration of Element, Class, ID, Attribute &amp; Combined Selectors, Specificity, Cascade, and Inheritance
+    </footer>
+  </div>
+</body>
+</html>

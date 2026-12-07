@@ -1,0 +1,5 @@
+Aim: Create a student profile webpage demonstrating element, class, ID, attribute, and
+combined selectors along with specificity, and inheritance.
+
+Objective: 
+To create and style a student profile webpage using different CSS selectors, including element, class, ID, attribute, and combined selectors, while understanding the concepts of CSS specificity and inheritance to apply styles effectively and maintain a consistent webpage design.
