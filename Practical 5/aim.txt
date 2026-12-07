@@ -1,0 +1,5 @@
+Aim: Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.
+
+Objective:
+
+To design and develop a college event webpage using HTML5 multimedia elements such as <img>, <audio>, and <video> with appropriate attributes to display event details, images, background music, and video content in an attractive and interactive manner.
