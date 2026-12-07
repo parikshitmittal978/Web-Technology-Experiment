@@ -1,0 +1,577 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+</head>
+<body id="top">
+<header>
+<h1>Campus Student Portal</h1>
+<nav aria-label="Main navigation">
+<a href="#dashboard">Dashboard</a> |
+<a href="#courses">Courses</a> |
+<a href="#results">Results</a> |
+<a href="#notices">Notices</a> |
+<a href="#support">Support</a> |
+</nav>
+<hr>
+</header>
+<main>
+<section id="dashboard">
+<h2>Dashboard</h2>
+<p>Welcome back, <strong>Student</strong> (Roll No: 21CS1045)</p>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>CGPA</th><th>Attendance</th><th>Courses</th><th>Pending Assignments</th><th>Backlogs</th><th>Fee Status</th><th>Library Books</th><th>Hostel Status</th></tr>
+<tr><td>8.4</td><td>92%</td><td>5</td><td>2</td><td>0</td><td>Paid</td><td>2 Issued</td><td>Allotted</td></tr>
+</table>
+<h3>My Subjects</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Code</th><th>Subject</th><th>Faculty</th><th>Type</th><th>Room</th><th>Credits</th><th>Classes Held</th><th>Attendance</th></tr>
+<tr><td>CS301</td><td>Web Technologies</td><td>Dr. Sharma</td><td>Theory</td><td>A-101</td><td>4</td><td>40</td><td>94%</td></tr>
+<tr><td>CS302</td><td>Database Systems</td><td>Prof. Mehta</td><td>Theory</td><td>A-102</td><td>4</td><td>38</td><td>90%</td></tr>
+<tr><td>CS303</td><td>Operating Systems</td><td>Dr. Kaur</td><td>Theory</td><td>B-204</td><td>3</td><td>36</td><td>91%</td></tr>
+<tr><td>CS304</td><td>Computer Networks</td><td>Prof. Singh</td><td>Lab</td><td>Lab-2</td><td>3</td><td>35</td><td>93%</td></tr>
+<tr><td>CS305</td><td>Data Structures</td><td>Dr. Verma</td><td>Lab</td><td>Lab-1</td><td>4</td><td>42</td><td>89%</td></tr>
+</table>
+</section>
+<hr>
+<section id="courses">
+<h2>Courses</h2>
+<form>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Select</th><th>Code</th><th>Course Name</th><th>Faculty</th><th>Type</th><th>Semester</th><th>Duration</th><th>Seats Left</th><th>Credits</th></tr>
+<tr><td><input type="checkbox" name="course" value="CS101" id="c1"></td><td><label for="c1">CS101</label></td><td>Introduction to Programming</td><td>Dr. Rao</td><td>Core</td><td>1</td><td>16 weeks</td><td>12</td><td>4</td></tr>
+<tr><td><input type="checkbox" name="course" value="CS202" id="c2"></td><td><label for="c2">CS202</label></td><td>Data Structures</td><td>Dr. Verma</td><td>Core</td><td>3</td><td>16 weeks</td><td>8</td><td>4</td></tr>
+<tr><td><input type="checkbox" name="course" value="MA110" id="c3"></td><td><label for="c3">MA110</label></td><td>Discrete Mathematics</td><td>Prof. Gill</td><td>Elective</td><td>2</td><td>14 weeks</td><td>15</td><td>3</td></tr>
+</table>
+<p><button type="submit">Enroll Selected</button> <button type="reset">Clear</button></p>
+</form>
+</section>
+<hr>
+<section id="results">
+<h2>Results</h2>
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th>Code</th><th>Subject</th><th>Credits</th><th>Internal</th><th>External</th><th>Marks</th><th>Grade</th><th>Grade Points</th><th>Result</th><th>Remarks</th></tr>
+<tr><td>CS301</td><td>Web Technologies</td><td>4</td><td>27/30</td><td>61/70</td><td>88/100</td><td>A</td><td>9</td><td>Pass</td><td>Excellent</td></tr>
+<tr><td>CS302</td><td>Database Systems</td><td>4</td><td>25/30</td><td>56/70</td><td>81/100</td><td>A-</td><td>8</td><td>Pass</td><td>Very Good</td></tr>
+<tr><td>CS303</td><td>Operating Systems</td><td>3</td><td>23/30</td><td>53/70</td><td>76/100</td><td>B+</td><td>7</td><td>Pass</td><td>Good</td></tr>
+</table>
+</section>
+<hr>
+<section id="notices">
+<h2>Notices</h2>
+<ul>
+<li><strong>Exam schedule released</strong> <small>(12 Oct 2026)</small> - Check your timetable and seating plan.</li>
+<li><strong>Library timing extended</strong> <small>(10 Oct 2026)</small> - Open until 9:00 PM on weekdays.</li>
+</ul>
+</section>
+<hr>
+<section id="support">
+<h2>Support and Feedback</h2>
+<p><small>Fields marked * are required.</small></p>
+<table>
+<tr>
+<td valign="top">
+<form>
+<p><label for="name">Full Name *</label><br><input type="text" id="name" name="name" minlength="3" required></p>
+<p><label for="roll">Roll Number *</label><br><input type="text" id="roll" name="roll" pattern="[A-Za-z0-9]{5,}" title="Letters and numbers only, at least 5 characters" required></p>
+<p><label for="email">University Email *</label><br><input type="email" id="email" name="email" required></p>
+<p><label for=contactno>Contact No. *</label><br><input type="contact" id="contactno" name="contact" required ></p>
+<p><label for="category">Category *</label><br>
+<select id="category" name="category" required>
+<option>Academic</option>
+<option>Fees</option>
+<option>Technical Issue</option>
+</select></p>
+<p><label for="message">Message *</label><br><textarea id="message" name="message" rows="4" cols="40" minlength="10" required></textarea></p>
+<p><button type="submit">Submit</button> <button type="reset">Clear Form</button></p>
+</form>
+</td>
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyD1LH2BMr5gxDBW-WJtFNA9npCFsxLL0OsCBWWUASaA&s=10" align="right" width="250">
+</td>
+</tr>
+</table>
+</section>
+<hr>
+<footer>
+<p><small> 2026 Campus Student Portal</small></p>
+<a href="mailto:chitkarauniversity.edu.in">chitkarauniverdity.edu.in</a>
+</footer>
+</body>
+</html> -->
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A student portal for viewing courses, academic results, attendance, notices, assignments, and student support information.">
+    <meta name="author" content="Campus Student Portal">
+    <title>Campus Student Portal | Student Dashboard</title>
+</head>
+<body id="top">
+    <header>
+        <h1>Campus Student Portal</h1>
+        <p>Learn, Track, Achieve and Grow</p>
+        <nav aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a> |
+            <a href="#courses">Courses</a> |
+            <a href="#assignments">Assignments</a> |
+            <a href="#results">Results</a> |
+            <a href="#notices">Notices</a> |
+            <a href="#support">Support</a>
+        </nav>
+        <hr>
+    </header>
+    <main>
+        <img src="d:\Chitkara University Portrait.png" align="right"  width="200"  height="200" >
+        <section id="dashboard">
+            <h2>Student Dashboard</h2>
+            <p>Welcome back, <strong>Parikshit Mittal</strong>!</p>
+            <p>Roll Number: 2610991081</p>
+            <p>Program: Bachelor of Technology</p>
+            <p>Department: Computer Science and Engineering</p>
+            <p>Academic Session: 2026–2030</p>
+            <h3>Academic Overview</h3>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <caption>Summary of Student Information</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">CGPA</th>
+                        <th scope="col">Attendance</th>
+                        <th scope="col">Courses</th>
+                        <th scope="col">Pending Assignments</th>
+                        <th scope="col">Backlogs</th>
+                        <th scope="col">Fee Status</th>
+                        <th scope="col">Library Books</th>
+                        <th scope="col">Hostel Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>8.4</td>
+                        <td>92%</td>
+                        <td>5</td>
+                        <td>2</td>
+                        <td>0</td>
+                        <td>Paid</td>
+                        <td>2 Issued</td>
+                        <td>Allotted</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>My Subjects</h3>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <caption>Current Semester Subjects and Attendance</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Course Code</th>
+                        <th scope="col">Subject Name</th>
+                        <th scope="col">Faculty</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Room</th>
+                        <th scope="col">Credits</th>
+                        <th scope="col">Classes Held</th>
+                        <th scope="col">Attendance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CS301</td>
+                        <td>Web Technologies</td>
+                        <td>Dr. Kamal</td>
+                        <td>Theory</td>
+                        <td>A-101</td>
+                        <td>4</td>
+                        <td>40</td>
+                        <td>94%</td>
+                    </tr>
+                    <tr>
+                        <td>CS302</td>
+                        <td>Database Systems</td>
+                        <td>Prof. Mehta</td>
+                        <td>Theory</td>
+                        <td>A-102</td>
+                        <td>4</td>
+                        <td>38</td>
+                        <td>90%</td>
+                    </tr>
+                    <tr>
+                        <td>CS303</td>
+                        <td>Operating Systems</td>
+                        <td>Dr. Kaur</td>
+                        <td>Theory</td>
+                        <td>B-204</td>
+                        <td>3</td>
+                        <td>36</td>
+                        <td>91%</td>
+                    </tr>
+                    <tr>
+                        <td>CS304</td>
+                        <td>Computer Networks</td>
+                        <td>Prof. Singh</td>
+                        <td>Practical</td>
+                        <td>Lab-2</td>
+                        <td>3</td>
+                        <td>35</td>
+                        <td>93%</td>
+                    </tr>
+                    <tr>
+                        <td>CS305</td>
+                        <td>Data Structures</td>
+                        <td>Dr. Verma</td>
+                        <td>Practical</td>
+                        <td>Lab-1</td>
+                        <td>4</td>
+                        <td>42</td>
+                        <td>89%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><a href="#top">Back to Top</a></p>
+        </section>
+        <hr>
+        <section id="courses">
+            <h2>Courses and Enrollment</h2>
+            <p>
+                Review the available courses and select the courses you are interested in. Course details and seat availability below are sample information.</p>
+            <form>
+                <table border="1" cellpadding="8" cellspacing="0">
+                    <caption>Available Courses</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Select</th>
+                            <th scope="col">Course Code</th>
+                            <th scope="col">Course Name</th>
+                            <th scope="col">Faculty</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Semester</th>
+                            <th scope="col">Duration</th>
+                            <th scope="col">Seats Left</th>
+                            <th scope="col">Credits</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="course"
+                                       value="CS101" id="c1">
+                            </td>
+                            <td><label for="c1">CS101</label></td>
+                            <td>Introduction to Programming</td>
+                            <td>Dr. Rao</td>
+                            <td>Core</td>
+                            <td>1</td>
+                            <td>16 weeks</td>
+                            <td>12</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="course"
+                                       value="CS202" id="c2">
+                            </td>
+                            <td><label for="c2">CS202</label></td>
+                            <td>Data Structures</td>
+                            <td>Dr. Verma</td>
+                            <td>Core</td>
+                            <td>3</td>
+                            <td>16 weeks</td>
+                            <td>8</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="course"
+                                       value="MA110" id="c3">
+                            </td>
+                            <td><label for="c3">MA110</label></td>
+                            <td>Discrete Mathematics</td>
+                            <td>Prof. Gill</td>
+                            <td>Elective</td>
+                            <td>2</td>
+                            <td>14 weeks</td>
+                            <td>15</td>
+                            <td>3</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    <button type="submit">Enroll in Selected Courses</button>
+                    <button type="reset">Clear Selection</button>
+                </p>
+            </form>
+            <p>
+                <strong>Note:</strong> Actual enrollment requires a connected server and confirmation from the institution.
+            </p>
+            <p><a href="#top">Back to Top</a></p>
+        </section>
+        <hr>
+        <section id="assignments">
+            <h2>Assignments and Academic Tasks</h2>
+            <p>
+                Check assignment deadlines and submission status regularly. Submit your work according to the instructions provided by your faculty.
+            </p>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <caption>Assignment Tracking Table</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Assignment ID</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Task</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AS101</td>
+                        <td>Web Technologies</td>
+                        <td>Create an HTML5 webpage</td>
+                        <td>25 October 2026</td>
+                        <td>Pending</td>
+                    </tr>
+                    <tr>
+                        <td>AS102</td>
+                        <td>Data Structures</td>
+                        <td>Implement array operations in C</td>
+                        <td>28 October 2026</td>
+                        <td>Pending</td>
+                    </tr>
+                    <tr>
+                        <td>AS103</td>
+                        <td>Database Systems</td>
+                        <td>Write basic SQL queries</td>
+                        <td>20 October 2026</td>
+                        <td>Submitted</td>
+                    </tr>
+                </tbody>
+            </table>
+<section id="assignment-guidelines">
+    <h2>Assignment Submission Guidelines</h2>
+    <p>
+        Students are expected to complete and submit their assignments according to the instructions provided by their faculty. Following the correct submission procedure helps maintain academic discipline, improve the quality of work, and ensure that assignments are evaluated properly.
+    </p>
+    <h3>1. Read the Assignment Instructions Carefully</h3>
+    <p>
+        Before starting an assignment, students should read all instructions provided by the faculty. Understand the topic, objectives, questions, marking scheme, word limit, and submission requirements. If any instruction is unclear, seek clarification before completing the work.
+    </p>
+    <h3>2. Complete the Assignment Before the Deadline</h3>
+    <p>
+        Every assignment may have a specific submission date and time. Students should plan their work in advance and avoid waiting until the last moment. Late submissions may be subject to penalties or other rules established by the faculty or institution.
+    </p>
+    <h3>3. Follow the Required Format</h3>
+    <p>
+        Prepare the assignment in the file format specified by the faculty, such as PDF, DOCX, PPTX, or a source-code file. Include the required headings, diagrams, tables, calculations, references, and examples. Ensure that the document is organised, readable, and complete.
+    </p>
+    <h3>4. Include Student and Course Details</h3>
+    <p>
+        Where required, include your name, roll number, course name, subject code, faculty name, semester, assignment title, and submission date. Verify these details before uploading the assignment to avoid identification errors.
+    </p>
+    <h3>5. Use Appropriate File Names</h3>
+    <p>
+        Give each file a clear and meaningful name that helps identify the student, subject, and assignment. Avoid unnecessary symbols, confusing abbreviations, and duplicate file names.
+    </p>
+    <h3>6. Maintain Originality and Academic Integrity</h3>
+    <p>
+        Students should prepare their assignments using their own understanding and effort. Information taken from books, websites, research papers, or other sources should be acknowledged appropriately. Do not copy another student's work or present someone else's work as your own. Follow the institution's academic integrity and AI-use policies.
+    </p>
+    <h3>7. Check the Quality of Your Work</h3>
+    <p>
+        Review the assignment carefully before submission. Correct spelling and grammatical errors, verify calculations, test programming code where applicable, and check that diagrams and tables are clear. Ensure that all questions and required tasks have been completed.
+    </p>
+    <h3>8. Upload the Correct File</h3>
+    <p>
+        Log in to the authorised learning management system or submission portal, open the correct course and assignment, and upload the final file. Check that the file opens correctly, contains all required pages, and follows the specified file size and format restrictions.
+    </p>
+    <h3>9. Verify Successful Submission</h3>
+    <p>
+        After uploading the assignment, check the portal for a submission confirmation, timestamp, or status update. If a receipt or confirmation message is provided, save it for future reference. Do not assume that an upload is complete until the portal confirms the submission.
+    </p>
+    <h3>10. Keep a Backup Copy</h3>
+    <p>
+        Save a copy of your completed assignment on your computer and, where appropriate, in a secure backup location. Keep the final submitted file and any confirmation receipt until the assignment has been evaluated.
+    </p>
+    <h3>11. Follow Programming and Practical Requirements</h3>
+    <p>
+        For programming assignments, submit the source code, required output, and explanations requested by the faculty. Test the program with appropriate inputs and ensure that it compiles or runs correctly in the required environment. Include screenshots or practical records only when required.
+    </p>
+    <h3>12. Understand Resubmission Rules</h3>
+    <p>
+        Some courses may allow students to correct and resubmit assignments before a specified deadline. Check the resubmission policy before replacing an uploaded file. If an incorrect file is submitted or a technical issue occurs, contact the faculty or support team promptly.
+    </p>
+    <p><a href="#assignments">Back to Assignments</a></p>
+    <p><a href="#top">Back to Top</a></p>
+</section>
+        <p><a href="#top">Back to Top</a></p>
+        </section>
+        <hr>
+        <section id="results">
+            <h2>Academic Results</h2>
+            <p>
+                The following sample table demonstrates how students can review their internal marks, external marks, grades, and examination results.
+            </p>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <caption>Sample Examination Results</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Code</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Credits</th>
+                        <th scope="col">Internal Marks</th>
+                        <th scope="col">External Marks</th>
+                        <th scope="col">Total</th>
+                        <th scope="col">Grade</th>
+                        <th scope="col">Grade Points</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CS301</td>
+                        <td>Web Technologies</td>
+                        <td>4</td>
+                        <td>27/30</td>
+                        <td>61/70</td>
+                        <td>88/100</td>
+                        <td>A</td>
+                        <td>9</td>
+                        <td>Pass</td>
+                        <td>Excellent</td>
+                    </tr>
+                    <tr>
+                        <td>CS302</td>
+                        <td>Database Systems</td>
+                        <td>4</td>
+                        <td>25/30</td>
+                        <td>56/70</td>
+                        <td>81/100</td>
+                        <td>A-</td>
+                        <td>8</td>
+                        <td>Pass</td>
+                        <td>Very Good</td>
+                    </tr>
+                    <tr>
+                        <td>CS303</td>
+                        <td>Operating Systems</td>
+                        <td>3</td>
+                        <td>23/30</td>
+                        <td>53/70</td>
+                        <td>76/100</td>
+                        <td>B+</td>
+                        <td>7</td>
+                        <td>Pass</td>
+                        <td>Good</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Understanding Your Results</h3>
+            <ul>
+                <li><strong>Internal Marks:</strong> Marks obtained through internal assessments.</li>
+                <li><strong>External Marks:</strong> Marks obtained in the final examination.</li>
+                <li><strong>Credits:</strong> Academic credit value assigned to a course.</li>
+                <li><strong>Grade Points:</strong> Numerical values associated with grades.</li>
+                <li><strong>CGPA:</strong> Cumulative Grade Point Average across applicable courses.</li>
+            </ul>
+            <p>
+                For official grades, revaluation, or examination queries, contact the appropriate academic office.
+            </p>
+            <p><a href="#top">Back to Top</a></p>
+        </section>
+        <hr>
+        <section id="support">
+            <br><br><br><br>
+            <h2>Student Support and Feedback</h2>
+            <p>
+                Use this sample form to describe an academic query, fee-related question, technical issue, or general feedback. Fields marked with an asterisk (*) are required.
+            </p>
+            <img src="d:\Books\IWT\SEM 1\Student Support and Feedback Collage.png" align="right" height="400" width="450" >
+            <form action="#" method="post">
+                    <legend>Student Information</legend>
+                    <p>
+                        <label for="name">Full Name: *</label><br>
+                        <input type="text" id="name" name="name" minlength="3" maxlength="60" autocomplete="name" required>
+                    </p>
+                    <p>
+                        <label for="roll">Roll Number: *</label><br>
+                        <input type="text" id="roll" name="roll" pattern="[A-Za-z0-9]{5,15}" title="Enter 5 to 15 letters or numbers." required>
+                    </p>
+                    <p>
+                        <label for="email">University Email: *</label><br>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    </p>
+                    <p>
+                        <label for="contactno">Contact Number: *</label><br>
+                        <input type="tel" id="contactno" name="contact" pattern="[0-9]{10}" inputmode="numeric" minlength="10" maxlength="10" title="Enter a 10-digit phone number without spaces."autocomplete="tel" required>
+                    </p>
+                    <p>
+                        <label for="category">Query Category: *</label><br>
+                        <select id="category" name="category" required>
+                            <option value="academic">Academic Query</option>
+                            <option value="fees">Fees and Payments</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="library">Library Services</option>
+                            <option value="hostel">Hostel Facilities</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="priority">Priority:</label><br>
+                        <select id="priority" name="priority">
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="message">Describe Your Query: *</label><br><br>
+                        <textarea id="message" name="message" rows="6" cols="45" minlength="10" maxlength="1000" placeholder="Enter your question or feedback here..." required></textarea>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="confirm" name="confirm" value="yes" required>
+                        <label for="confirm">
+                            I confirm that the information provided is accurate. *
+                        </label>
+                    </p>
+                    <br>
+                <p>
+                    <button type="submit">Submit Query</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+            </form>
+        </section>
+    </main>
+    <hr>
+    <footer>
+        <h2>Campus Student Portal</h2>
+        <p>
+            This webpage is an educational demonstration of an HTML5-based student portal.
+        </p>
+        <p>
+            <a href="#dashboard">Dashboard</a> |
+            <a href="#courses">Courses</a> |
+            <a href="#results">Results</a> |
+            <a href="#support">Support</a> |
+            <a href="#top">Back to Top</a>
+        </p>
+        <p>
+            Official website:
+            <a href="https://www.chitkarauniversity.edu.in/" target="_blank" rel="noopener noreferrer"> Chitkara University </a>
+        </p>
+        <p>
+            <small>
+                 2026 Campus Student Portal. Educational demonstration only.
+            </small>
+        </p>
+    </footer>
+</body>
+</html>
