@@ -1,0 +1,5 @@
+Aim: Create a webpage and style it using inline, internal, and external CSS, demonstrating
+selectors, colors, units, typography, and basic text styling
+
+Objective: 
+To design and style a webpage using inline, internal, and external CSS while understanding and applying different CSS selectors, colors, measurement units, typography, and text styling properties to create an attractive and well-formatted webpage.

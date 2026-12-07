@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Selectors, Colors, Units & Typography</title>
+  <link rel="stylesheet" href="11.css">
+  <style>
+    .internal-box {
+      background-color: hsl(210, 100%, 96%);
+      border: 2px dashed #2563eb;
+      padding: 1rem;
+      margin-top: 0.75rem;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.65rem;
+      text-align: left;
+    }
+    th {
+      background-color: #1e3a8a;
+      color: #ffffff;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .color-box {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      margin: 0.3rem 0.4rem 0.3rem 0;
+      border-radius: 4px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .typography-text {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      word-spacing: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header id="page-header">
+    <h1>CSS Styling Fundamentals</h1>
+    <p style="font-size: 1.1rem; font-style: italic; color: #e0e7ff;">
+      Inline, Internal &amp; External CSS | Selectors, Colors, Units, Typography &amp; Text Styling
+    </p>
+  </header>
+  <main class="container">
+    <section class="section-card">
+      <h2>1. Inline, Internal, and External CSS</h2>
+      <p>CSS can be applied to an HTML document in three ways with different priority levels:</p>
+      <ul>
+        <li>
+          <strong>External CSS:</strong> Written in an external <code>styles.css</code> file and linked inside <code>&lt;head&gt;</code> using <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>.
+        </li>
+        <li>
+          <strong>Internal CSS:</strong> Written inside a <code>&lt;style&gt;</code> tag within the HTML <code>&lt;head&gt;</code> section (used for the table and highlight box on this page).
+        </li>
+        <li>
+          <span style="color: #b91c1c; background-color: #fee2e2; padding: 2px 6px; font-weight: bold; border-radius: 4px;">
+            Inline CSS:
+          </span>
+          Applied directly to an individual HTML tag using the <code>style=""</code> attribute. It overrides both internal and external styles.
+        </li>
+      </ul>
+      <div class="internal-box">
+        <strong>Internal vs. Inline Example:</strong> This outer box is styled using <strong>Internal CSS</strong> (<code>.internal-box</code>), while the line below uses <strong>Inline CSS</strong>:
+        <p style="color: #047857; font-weight: bold; text-decoration: underline; margin-top: 0.4rem;">
+          This paragraph is styled using Inline CSS (color: #047857; font-weight: bold; text-decoration: underline;).
+        </p>
+      </div>
+    </section>
+    <section class="section-card">
+      <h2>2. CSS Selectors</h2>
+      <p>Selectors specify which HTML elements receive a set of CSS rules:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Selector Type</th>
+            <th>Syntax</th>
+            <th>Example &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Universal Selector</strong></td>
+            <td><code>*</code></td>
+            <td><code>* { margin: 0; padding: 0; }</code> — Targets every element on the page.</td>
+          </tr>
+          <tr>
+            <td><strong>Element (Type) Selector</strong></td>
+            <td><code>element</code></td>
+            <td><code>body { ... }</code>, <code>li { ... }</code> — Targets all tags of that type.</td>
+          </tr>
+          <tr>
+            <td><strong>ID Selector</strong></td>
+            <td><code>#id</code></td>
+            <td><code>#page-header { ... }</code> — Targets one unique element with <code>id="page-header"</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Class Selector</strong></td>
+            <td><code>.class</code></td>
+            <td><code>.section-card { ... }</code> — Targets all elements sharing that class name.</td>
+          </tr>
+          <tr>
+            <td><strong>Grouping Selector</strong></td>
+            <td><code>A, B</code></td>
+            <td><code>ul, ol { margin-left: 1.5rem; }</code> — Applies identical styles to multiple selectors.</td>
+          </tr>
+          <tr>
+            <td><strong>Descendant &amp; Child</strong></td>
+            <td><code>A B</code> / <code>A &gt; B</code></td>
+            <td><code>#page-header h1</code> and <code>.section-card &gt; h2</code> — Targets nested elements.</td>
+          </tr>
+          
+          <tr>
+            <td><strong>Attribute &amp; Pseudo-class</strong></td>
+            <td><code>[attr]</code> / <code>:hover</code></td>
+            <td><code>a[target="_blank"]:hover</code> — Styles <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">External Links</a> on mouse hover.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="section-card">
+      <h2>3. CSS Colors</h2>
+      <p>CSS supports multiple color formats for text, backgrounds, and borders:</p>
+      <div>
+        <span class="color-box" style="background-color: crimson;">Named: crimson</span>
+        <span class="color-box" style="background-color: #1d4ed8;">HEX: #1d4ed8</span>
+        <span class="color-box" style="background-color: rgb(5, 150, 105);">RGB: rgb(5, 150, 105)</span>
+        <span class="color-box" style="background-color: rgba(180, 83, 9, 0.85);">RGBA: rgba(180, 83, 9, 0.85)</span>
+        <span class="color-box" style="background-color: hsl(271, 76%, 53%);">HSL: hsl(271, 76%, 53%)</span>
+        <span class="color-box" style="background-color: hsla(330, 81%, 50%, 0.85);">HSLA: hsla(330, 81%, 50%, 0.85)</span>
+      </div>
+    </section>
+    <section class="section-card">
+      <h2>4. CSS Units (Absolute &amp; Relative)</h2>
+      <p>CSS units define lengths for font sizes, widths, margins, and padding:</p>
+      <ul>
+        <li><strong>Absolute Units:</strong> Fixed physical or screen measurements:
+          <span style="font-size: 16px;"><code>16px</code> (Pixels)</span>,
+          <span style="font-size: 12pt;"><code>12pt</code> (Points)</span>,
+          <span style="border-bottom: 0.1cm solid #2563eb;"><code>0.1cm</code> (Centimeters)</span>.
+        </li>
+        <li><strong><code>rem</code> (Root EM):</strong> Relative to the root <code>&lt;html&gt;</code> font size (<code>1rem = 16px</code>, <code>1.5rem = 24px</code>).</li>
+        <li><strong><code>em</code>:</strong> Relative to the font size of the parent element (<code>1.05em</code>).</li>
+        <li><strong><code>%</code> (Percentage):</strong> Relative to the parent container's size (<code>width: 90%</code> on <code>.container</code>).</li>
+        <li><strong><code>vw</code> &amp; <code>vh</code> (Viewport Width / Height):</strong> Relative to 1% of the browser viewport width or height (<code>min-height: 22vh</code> on header).</li>
+      </ul>
+    </section>
+    <section class="section-card">
+      <h2>5. Typography &amp; Basic Text Styling</h2>
+      <p>Typography controls typeface properties, while text styling controls alignment, spacing, and decoration:</p>
+      <div class="typography-text">
+        <ul>
+          <li><strong>Font Family:</strong> <span style="font-family: Arial, sans-serif;">Sans-Serif (Arial)</span> | <span style="font-family: Georgia, serif;">Serif (Georgia)</span> | <span style="font-family: 'Courier New', monospace;">Monospace (Courier New)</span>.</li>
+          <li><strong>Font Size, Weight, Style &amp; Variant:</strong>
+            <span style="font-size: 1.15rem;">Larger Size (1.15rem)</span>,
+            <span style="font-weight: 700;">Bold (700)</span>,
+            <span style="font-style: italic;">Italic</span>,
+            <span style="font-variant: small-caps;">Small-Caps Text</span>.
+          </li>
+          <li><strong>Text Decoration:</strong>
+            <span style="text-decoration: underline;">Underline</span>,
+            <span style="text-decoration: overline;">Overline</span>,
+            <span style="text-decoration: line-through;">Line-Through</span>,
+            <span style="text-decoration: none;">None</span>.
+          </li>
+          <li><strong>Text Transform:</strong>
+            <span style="text-transform: uppercase;">uppercase</span>,
+            <span style="text-transform: lowercase;">LOWERCASE</span>,
+            <span style="text-transform: capitalize;">capitalize each word</span>.
+          </li>
+          <li><strong>Letter Spacing, Word Spacing &amp; Text Shadow:</strong>
+            <span style="letter-spacing: 2px; word-spacing: 6px; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Spaced Shadow Text</span>.
+          </li>
+        </ul>
+        <p style="text-align: left;"><strong>Text Align Left:</strong> Aligned along the left margin.</p>
+        <p style="text-align: center;"><strong>Text Align Center:</strong> Centered horizontally across the container.</p>
+        <p style="text-align: right;"><strong>Text Align Right:</strong> Aligned along the right margin.</p>
+        <p style="text-align: justify; text-indent: 2rem; margin-top: 0.4rem;">
+          <strong>Text Align Justify &amp; Text Indent:</strong> This paragraph uses <code>text-indent: 2rem</code> to indent the first line and <code>text-align: justify</code> so both left and right edges align evenly across the block.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Demonstration of Inline, Internal, and External CSS — Selectors, Colors, Units, Typography &amp; Text Styling</p>
+  </footer>
+</body>
+</html>
