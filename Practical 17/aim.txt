@@ -1,0 +1,4 @@
+Aim: Develop a website by applying CSS transforms, transitions, and keyframe animations
+to images, buttons, cards, and other interface elements
+
+Objective: To develop an attractive and interactive website using CSS transforms, transitions, and keyframe animations to enhance the appearance and user experience of images, buttons, cards, and other interface elements.
