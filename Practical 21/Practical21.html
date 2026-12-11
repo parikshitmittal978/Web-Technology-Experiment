@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechNova 2026</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #090d16; color: #0f172a; font: 13px/1.4 system-ui, Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  img, video { display: block; width: 100%; background: #c7d2fe; }
+  .page { width: 210mm; height: 297mm; margin: 12px auto; padding: 7mm; background: #fff;
+    display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+  header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  header, h2 { border-bottom: 2px solid #4f46e5; padding-bottom: 4px; }
+  h1 { font-size: 20px; }  h2 { font-size: 15px; }  h3 { font-size: 13px; }
+  a { color: #4f46e5; font-weight: 600; text-decoration: none; }
+  .hero, .two, .cards { display: grid; gap: 9px; }
+  .hero { grid-template-columns: 1.3fr 1fr; align-items: center; padding: 16px;
+    border-radius: 10px; color: #fff; background: linear-gradient(135deg, #1e1b4b, #0e7490); }
+  .hero a { color: #fff; text-decoration: underline; }
+  .hero img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+  .cards { grid-template-columns: repeat(3, 1fr); flex: 1; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; background: #f8fafc; }
+  .card { display: flex; flex-direction: column; gap: 6px; }
+  .card img { flex: 1; height: 0; min-height: 0; object-fit: cover; border-radius: 6px; }
+  video { height: auto; aspect-ratio: 16 / 9; border-radius: 8px; }
+  form { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+  input, button { width: 100%; padding: 7px; font: inherit; }
+  button { background: #4f46e5; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+  th { background: #e0e7ff; }
+  .grow { flex: 1; }
+  @media screen and (max-width: 800px) {
+    .page { width: auto; height: auto; margin: 0; }
+    .hero, .two, .cards { grid-template-columns: 1fr; }
+    .card img { flex: none; height: auto; aspect-ratio: 16 / 9; }
+    table { font-size: 11px; overflow-wrap: anywhere; }
+  }
+  @media print { body { background: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+  <main>
+  <div class="page" id="event">
+    <header>
+      <h1>TechNova 2026</h1>
+      <nav><a href="#tracks">Tracks</a> · <a href="#register">Register</a> · <a href="#report">Test report</a></nav>
+    </header>
+    <div class="hero">
+      <div><h1>National Hackathon and AI Summit</h1><p>18–19 December 2026 · Department of Computer Science and Engineering</p><a href="#register">Register your team →</a></div>
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=800&amp;h=450&amp;q=70"
+        srcset="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=480&amp;h=270&amp;q=70 480w, https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&amp;fit=crop&amp;w=800&amp;h=450&amp;q=70 800w" sizes="(max-width: 800px) 100vw, 330px"
+        width="800" height="450" alt="Audience at a conference" fetchpriority="high">
+    </div>
+    <h2 id="tracks">Event tracks</h2>
+    <div class="cards">
+      <article class="box card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70"
+        srcset="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=360&amp;h=202&amp;q=70 360w, https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70 560w" sizes="(max-width: 800px) 100vw, 240px"
+        width="560" height="315" alt="36-hour Hackathon" loading="lazy">
+        <h3>36-hour Hackathon</h3><p>Build FinTech, AgriTech and Civic AI prototypes with mentors.</p><p><b>Main Auditorium</b><br>Prize pool: ₹1,50,000</p>
+      </article>
+      <article class="box card">
+        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70"
+        srcset="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=360&amp;h=202&amp;q=70 360w, https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70 560w" sizes="(max-width: 800px) 100vw, 240px"
+        width="560" height="315" alt="Robotics Arena" loading="lazy">
+        <h3>Robotics Arena</h3><p>Autonomous navigation and computer-vision obstacle courses.</p><p><b>Mechatronics Arena</b><br>Prize pool: ₹90,000</p>
+      </article>
+      <article class="box card">
+        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70"
+        srcset="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=360&amp;h=202&amp;q=70 360w, https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&amp;fit=crop&amp;w=560&amp;h=315&amp;q=70 560w" sizes="(max-width: 800px) 100vw, 240px"
+        width="560" height="315" alt="Capture The Flag" loading="lazy">
+        <h3>Capture The Flag</h3><p>Web security and cryptography challenges across six levels.</p><p><b>Computing Lab 3</b><br>Prize pool: ₹75,000</p>
+      </article>
+    </div>
+    <h2>Schedule</h2>
+    <table>
+      <tr><th>Date and time</th><th>Activity</th><th>Venue</th></tr>
+      <tr><td>18 Dec, 09:00</td><td>Opening ceremony</td><td>Main Auditorium</td></tr>
+      <tr><td>18 Dec, 10:00</td><td>Hackathon begins</td><td>Main Auditorium</td></tr>
+      <tr><td>18 Dec, 14:00</td><td>Robotics trials</td><td>Mechatronics Arena</td></tr>
+      <tr><td>19 Dec, 10:00</td><td>Capture The Flag</td><td>Computing Lab 3</td></tr>
+      <tr><td>19 Dec, 22:00</td><td>Hackathon closes and prizes</td><td>Main Auditorium</td></tr>
+    </table>
+    <h2 id="register">Highlights and registration</h2>
+    <div class="two">
+      <video controls muted playsinline preload="none" poster="poster.webp" width="640" height="360">
+        <source src="promo.mp4" type="video/mp4">Your browser cannot play this video.
+      </video>
+      <form class="box" onsubmit="event.preventDefault(); alert('Pass reserved (demo only).')">
+        <label>Name<input value="Parikshit Mittal" required></label>
+        <label>College email<input type="email" placeholder="you@college.edu" required></label>
+        <button>Reserve pass</button>
+      </form>
+    </div>
+    <footer><b>TechNova 2026</b><a href="#report">Page 1 of 2 →</a></footer>
+  </div>
+
+  <div class="page" id="report">
+    <header><h1>Testing and Optimisation Report</h1><a href="#event">← Website</a></header>
+    <h2>Problems found and fixed</h2>
+    <table class="grow">
+      <tr><th>Problem in old page</th><th>Fix</th></tr>
+      <tr><td>Content cut off when printed to A4</td><td>Page keeps its columns in print</td></tr>
+      <tr><td>Video button only changed text; no video</td><td>Real video element with controls</td></tr>
+      <tr><td>Track images had one size only</td><td>Added <code>srcset</code> and <code>sizes</code></td></tr>
+      <tr><td>Speed figures with no test data</td><td>Removed; only tested results listed</td></tr>
+      <tr><td>Long, repeated CSS</td><td>One short embedded style block</td></tr>
+    </table>
+    <h2>Loading optimisations</h2>
+    <table class="grow">
+      <tr><th>Resource</th><th>Method</th></tr>
+      <tr><td>Hero image</td><td>Responsive sizes, <code>fetchpriority="high"</code></td></tr>
+      <tr><td>Track images</td><td>Responsive sizes, <code>loading="lazy"</code></td></tr>
+      <tr><td>Image format</td><td><code>auto=format</code> lets the image server choose</td></tr>
+      <tr><td>Video (143 KB)</td><td><code>preload="none"</code> with a 7 KB poster</td></tr>
+      <tr><td>Fonts and CSS</td><td>System fonts; no external CSS files</td></tr>
+    </table>
+    <h2>Screen size tests (Chromium)</h2>
+    <table class="grow">
+      <tr><th>Screen</th><th>Layout</th><th>Result</th></tr>
+      <tr><td>Phone, 360px</td><td>One column</td><td>No sideways scroll</td></tr>
+      <tr><td>Tablet, 768px</td><td>One column</td><td>No sideways scroll</td></tr>
+      <tr><td>Laptop, 1366px</td><td>A4 page layout</td><td>No sideways scroll</td></tr>
+      <tr><td>A4 print</td><td>Two pages</td><td>Nothing cut off</td></tr>
+    </table>
+    <h2>Browser tests</h2>
+    <table class="grow">
+      <tr><th>Browser</th><th>Status</th><th>What to check</th></tr>
+      <tr><td>Chromium</td><td>Tested</td><td>Layout and printing</td></tr>
+      <tr><td>Google Chrome</td><td>To test</td><td>Images and video</td></tr>
+      <tr><td>Microsoft Edge</td><td>To test</td><td>Layout and video</td></tr>
+      <tr><td>Mozilla Firefox</td><td>To test</td><td>Layout and form</td></tr>
+      <tr><td>Safari</td><td>To test</td><td>Video poster and playback</td></tr>
+    </table>
+    <footer><b>Parikshit Mittal · Roll No. 2610991081</b><a href="#event">Page 2 of 2</a></footer>
+  </div>
+  </main>
+</body>
+</html>
