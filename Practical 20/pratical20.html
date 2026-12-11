@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex Institute of Technology</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1120; color: #0f172a; font: 13px/1.4 system-ui, Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 16px auto; padding: 8mm; background: #fff;
+    display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  header, footer, h2 { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  header, h2 { border-bottom: 2px solid #1d4ed8; padding-bottom: 5px; }
+  h1 { font-size: 20px; }  h2 { font-size: 15px; }  h3 { font-size: 13px; }
+  a { color: #1d4ed8; font-weight: 600; text-decoration: none; }
+  nav { display: flex; gap: 14px; }
+  .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a, #0e7490); color: #fff;
+    border-radius: 10px; padding: 22px;
+    flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .hero svg { min-height: 0; }
+  .hero a, .btn { display: inline-block; background: #1d4ed8; color: #fff; border: 0;
+    border-radius: 6px; padding: 7px 14px; margin-top: 10px; font: inherit; cursor: pointer; }
+  .hero a { background: #fff; color: #0f172a; }
+  .grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 10px; }
+  .box { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; }
+  .grow { flex: 1; }
+  .stats { text-align: center; }  .stats b { display: block; font-size: 22px; color: #1d4ed8; }
+  ul { padding: 6px 0 6px 16px; }
+  form { align-items: end; }  label { font-weight: 700; }
+  input, select { width: 100%; padding: 6px; font: inherit; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #0f172a; color: #fff; }
+  table.grow { height: 100%; }
+  code { font-size: 11px; }
+  .tools { text-align: center; padding-top: 12px; }
+  .outline .box { outline: 2px dashed #0ea5e9; }
+  @media screen and (max-width: 800px) {
+    .page { width: auto; height: auto; }
+    .grid { grid-template-columns: 1fr; }
+    header { flex-wrap: wrap; }
+  }
+  @media print { body { background: none; } .page { margin: 0; } .tools { display: none; } }
+</style>
+</head>
+<body>
+  <div class="tools">
+    <button type="button" class="btn" onclick="document.body.classList.toggle('outline')">Show box outlines</button>
+    <button type="button" class="btn" onclick="print()">Print / Save PDF</button>
+  </div>
+  <main>
+  <div class="page" id="home">
+    <header>
+      <h1>Chitkara University</h1>
+      <nav><a href="#departments">Departments</a><a href="#admissions">Admissions</a><a href="#audit">Audit</a></nav>
+    </header>
+    <div class="hero">
+      <svg class="grow" viewBox="0 0 300 100" width="100%" height="0" aria-hidden="true" fill="#bae6fd">
+        <path d="M70 40 150 5l80 35zM80 45h140v8H80zM70 90h160v8H70zM90 55h12v32H90zm36 0h12v32h-12zm36 0h12v32h-12zm36 0h12v32h-12z"/>
+      </svg>
+      <h1>Empowering future engineers and innovators</h1>
+      <p>B.Tech and M.Tech programmes, modern computing labs and an industry-aligned curriculum.</p>
+      <a href="#admissions">Apply for 2027 intake</a>
+    </div>
+    <div class="grid stats" style="--cols: 4">
+      <div class="box"><b>96.4%</b>Placement rate</div>
+      <div class="box"><b>42+</b>Labs</div>
+      <div class="box"><b>18:1</b>Student-faculty</div>
+      <div class="box"><b>3</b>B.Tech streams</div>
+    </div>
+    <h2 id="departments">Departments and programmes</h2>
+    <div class="grid">
+      <div class="box"><h3>Computer Science &amp; Engineering</h3><p>Artificial intelligence, cloud, full-stack systems and cybersecurity.</p><ul><li>Data structures</li><li>Machine learning</li><li>Web technology</li><li>Operating systems</li></ul><p>180 seats · 4 years<br><a href="#admissions">Apply →</a></p></div>
+      <div class="box"><h3>Electronics &amp; Communication</h3><p>Embedded IoT, VLSI design, 5G networks and signal processing.</p><ul><li>Digital electronics</li><li>Microprocessors</li><li>Communication systems</li><li>Embedded systems</li></ul><p>120 seats · 4 years<br><a href="#admissions">Apply →</a></p></div>
+      <div class="box"><h3>Mechanical &amp; Automation</h3><p>Robotics, CAD/CAM, thermal engineering and electric vehicles.</p><ul><li>Thermodynamics</li><li>Machine design</li><li>Manufacturing</li><li>Automation</li></ul><p>120 seats · 4 years<br><a href="#admissions">Apply →</a></p></div>
+    </div>
+    <h2>Campus facilities</h2>
+    <div class="grid" style="--cols: 4">
+      <div class="box"><h3>Library</h3><p>Books, journals and reading rooms.</p></div>
+      <div class="box"><h3>Hostel</h3><p>Rooms with mess and Wi-Fi.</p></div>
+      <div class="box"><h3>Sports</h3><p>Playground and indoor games.</p></div>
+      <div class="box"><h3>Placements</h3><p>Training and campus interviews.</p></div>
+    </div>
+    <h2 id="admissions">Admission counselling request</h2>
+    <form class="grid box" style="--cols: 2" onsubmit="event.preventDefault(); alert('Request received (demo only).')">
+      <label>Full name<input value="Parikshit Mittal" required></label>
+      <label>Email<input type="email" placeholder="student@example.com" required></label>
+      <label>Stream<select><option>Computer Science</option><option>Electronics</option><option>Mechanical</option></select></label>
+      <button class="btn">Request callback</button>
+    </form>
+    <footer><b>Chitkara University</b><a href="#audit">Page 1 of 2 →</a></footer>
+  </div>
+
+  <div class="page" id="audit">
+    <header><h1>DevTools Debugging Report</h1><a href="#home">← Website</a></header>
+    <div class="grid stats">
+      <div class="box"><b>2</b>Alignment fixes</div>
+      <div class="box"><b>1</b>Link fix</div>
+      <div class="box"><b>2</b>Syntax fixes</div>
+    </div>
+    <h2>Errors and corrections</h2>
+    <table class="grow">
+      <tr><th>Problem</th><th>Broken code</th><th>Corrected code</th><th>How to detect</th></tr>
+      <tr><td>Misaligned cards</td><td><code>float:left; width:33.33%</code></td><td><code>display:grid; grid-template-columns:repeat(3,1fr)</code></td><td>Elements: box model</td></tr>
+      <tr><td>Misaligned navbar</td><td><code>display:inline; margin-top:-12px</code></td><td><code>display:flex; align-items:center</code></td><td>Elements: flex overlay</td></tr>
+      <tr><td>Broken anchor</td><td><code>href="#dept"</code></td><td><code>href="#departments"</code></td><td>Click the link</td></tr>
+      <tr><td>HTML error</td><td>No <code>alt</code>; unclosed <code>&lt;div&gt;</code></td><td>Add <code>alt</code> and <code>&lt;/div&gt;</code></td><td>Nu HTML Checker</td></tr>
+      <tr><td>CSS error</td><td><code>color:#1d4ed8 padding:10px</code></td><td><code>color:#1d4ed8; padding:10px</code></td><td>Styles pane warning</td></tr>
+    </table>
+    <h2>Debugging steps</h2>
+    <div class="grid" style="--cols: 2">
+      <div class="box"><h3>1. Elements tab</h3><p>Inspect the HTML tree, box model and grid or flex overlays.</p></div>
+      <div class="box"><h3>2. Styles pane</h3><p>Look for struck-through rules and warning icons.</p></div>
+      <div class="box"><h3>3. Links</h3><p>Click every link and confirm it reaches its section.</p></div>
+      <div class="box"><h3>4. Device toolbar</h3><p>Check desktop, tablet and phone widths.</p></div>
+    </div>
+    <h2>Validation result</h2>
+    <p class="box">This page was checked with the Nu HTML Checker, with CSS checking on: <b>no errors</b>.</p>
+    <footer><b>Prepared by Parikshit Mittal · Roll No. 2610991081</b><a href="#home">Page 2 of 2</a></footer>
+  </div>
+  </main>
+</body>
+</html>

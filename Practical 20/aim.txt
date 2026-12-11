@@ -1,0 +1,6 @@
+Aim: A college website has been developed using HTML5 and CSS3, but some elements are
+incorrectly aligned, links are not working, and the webpage contains HTML and CSS
+errors. Identify and correct the errors using Browser Developer Tools and validate the
+corrected HTML and CSS code.
+
+Objective: To identify and correct HTML and CSS errors in a college website using Browser Developer Tools, fix alignment issues and broken links, and validate the corrected code to ensure proper webpage structure, styling, functionality, and responsive behavior.
