@@ -1,0 +1,3 @@
+Aim: Develop a Web Page Layout using Bootstrap Grid System and Utility Classes
+
+Objective: To design an attractive and responsive webpage layout using the Bootstrap Grid System and utility classes to organize content into rows and columns, manage spacing, alignment, sizing, and create a consistent layout across different screen sizes.

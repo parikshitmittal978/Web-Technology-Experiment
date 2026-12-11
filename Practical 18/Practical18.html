@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap Grid Layout</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  /* only the A4 page size needs custom CSS; everything else is Bootstrap */
+  @page { size: A4; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; font-size: 13px; }
+  @media print { .page { margin: 0 !important; } }
+  @media screen and (max-width: 767px) { .page { width: auto; height: auto; } }
+</style>
+</head>
+<body class="bg-secondary">
+  <div class="page d-flex flex-column bg-light mx-auto my-md-3 overflow-hidden" id="p1">
+
+    <nav class="navbar navbar-dark bg-primary px-3">
+      <span class="navbar-brand fw-bold">TechLearn Academy</span>
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link text-white active" href="#p1">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#courses">Courses</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#p2">Grid Guide</a></li>
+      </ul>
+    </nav>
+    <main class="container-fluid d-flex flex-column flex-grow-1 gap-2 p-2">
+      <header class="row g-0 bg-dark text-white rounded-3 p-4 align-items-center flex-grow-1">
+        <div class="col-md-8">
+          <h1 class="display-6 fw-bold">Learn to build for the web</h1>
+          <p class="lead fs-6 mb-0">A responsive layout made with the Bootstrap 12-column grid. Columns sit side by side on wide screens and stack on phones.</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="#courses" class="btn btn-warning btn-lg fw-semibold shadow">View courses</a>
+        </div>
+      </header>
+      <section class="row g-2 text-center" id="courses">
+        <div class="col-12"><h2 class="fs-5 fw-bold text-primary text-uppercase border-bottom border-primary border-2 m-0">Popular courses</h2></div>
+        <div class="col-md-4"><div class="card h-100 border-primary shadow-sm">
+          <div class="card-header bg-primary text-white fw-bold">HTML5</div>
+          <div class="card-body"><p class="display-6 mb-1">&lt;/&gt;</p><p>Structure pages with headings, forms, tables and semantic tags.</p><span class="badge text-bg-success">Beginner</span></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-primary btn-sm">Enrol</button></div>
+        </div></div>
+        <div class="col-md-4"><div class="card h-100 border-success shadow-sm">
+          <div class="card-header bg-success text-white fw-bold">CSS3</div>
+          <div class="card-body"><p class="display-6 mb-1">{ }</p><p>Style pages with colour, layout, transitions and animations.</p><span class="badge text-bg-warning">Intermediate</span></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-success btn-sm">Enrol</button></div>
+        </div></div>
+        <div class="col-md-4"><div class="card h-100 border-danger shadow-sm">
+          <div class="card-header bg-danger text-white fw-bold">Bootstrap 5</div>
+          <div class="card-body"><p class="display-6 mb-1">▦</p><p>Create responsive layouts quickly with ready-made classes.</p><span class="badge text-bg-danger">Advanced</span></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-danger btn-sm">Enrol</button></div>
+        </div></div>
+      </section>
+      <section class="row g-2 text-center text-white flex-grow-1">
+        <div class="col-3"><div class="bg-primary rounded h-100 d-flex flex-column justify-content-center py-2"><b class="fs-3">12</b>Columns</div></div>
+        <div class="col-3"><div class="bg-success rounded h-100 d-flex flex-column justify-content-center py-2"><b class="fs-3">6</b>Breakpoints</div></div>
+        <div class="col-3"><div class="bg-danger rounded h-100 d-flex flex-column justify-content-center py-2"><b class="fs-3">3</b>Courses</div></div>
+        <div class="col-3"><div class="bg-dark rounded h-100 d-flex flex-column justify-content-center py-2"><b class="fs-3">0</b>JavaScript</div></div>
+      </section>
+      <div class="row g-2">
+        <article class="col-md-8"><div class="bg-white border rounded p-3 h-100">
+          <h2 class="fs-5 fw-bold">Weekly timetable <small class="text-muted">(col-md-8)</small></h2>
+          <table class="table table-striped table-bordered table-sm text-center mb-0">
+            <thead class="table-primary"><tr><th>Day</th><th>Topic</th><th>Time</th><th>Room</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>HTML basics</td><td>10:00</td><td>Lab 1</td></tr>
+              <tr><td>Tuesday</td><td>CSS selectors</td><td>11:00</td><td>Lab 2</td></tr>
+              <tr><td>Wednesday</td><td>Flexbox</td><td>10:00</td><td>Lab 1</td></tr>
+              <tr><td>Thursday</td><td>Grid system</td><td>02:00</td><td>Lab 3</td></tr>
+              <tr><td>Friday</td><td>Mini project</td><td>11:00</td><td>Lab 2</td></tr>
+            </tbody>
+          </table>
+        </div></article>
+        <aside class="col-md-4"><div class="bg-white border rounded h-100 d-flex flex-column">
+          <h2 class="fs-5 fw-bold p-2 m-0 text-bg-warning rounded-top">Notices <small>(col-md-4)</small></h2>
+          <ul class="list-group list-group-flush flex-grow-1">
+            <li class="list-group-item">Admissions are open</li>
+            <li class="list-group-item">Project due on Friday</li>
+            <li class="list-group-item">Bring your lab record</li>
+            <li class="list-group-item">Quiz next Monday</li>
+          </ul>
+        </div></aside>
+      </div>
+    </main>
+    <footer class="bg-primary text-white d-flex justify-content-between px-3 py-2">
+      <span>TechLearn Academy</span><a class="link-light" href="#p2">Page 1 of 2 →</a>
+    </footer>
+  </div>
+
+  <div class="page d-flex flex-column bg-light mx-auto my-md-3 overflow-hidden" id="p2">
+    <nav class="navbar navbar-dark bg-primary px-3">
+      <span class="navbar-brand fw-bold">Grid &amp; Utility Guide</span>
+      <a class="btn btn-light btn-sm" href="#p1">← Home</a>
+    </nav>
+    <main class="container-fluid d-flex flex-column flex-grow-1 gap-2 p-2">
+      <section class="d-flex flex-column flex-grow-1 gap-2 text-center text-white fw-semibold">
+        <h2 class="fs-5 fw-bold text-primary text-uppercase border-bottom border-primary border-2 m-0">The 12-column grid</h2>
+        <div class="row g-2 flex-grow-1"><div class="col-12"><div class="bg-dark rounded h-100 py-2">col-12</div></div></div>
+        <div class="row g-2 flex-grow-1"><div class="col-6"><div class="bg-primary rounded h-100 py-2">col-6</div></div><div class="col-6"><div class="bg-primary rounded h-100 py-2">col-6</div></div></div>
+        <div class="row g-2 flex-grow-1"><div class="col-4"><div class="bg-success rounded h-100 py-2">col-4</div></div><div class="col-4"><div class="bg-success rounded h-100 py-2">col-4</div></div><div class="col-4"><div class="bg-success rounded h-100 py-2">col-4</div></div></div>
+        <div class="row g-2 flex-grow-1"><div class="col-3"><div class="bg-danger rounded h-100 py-2">col-3</div></div><div class="col-6"><div class="bg-danger rounded h-100 py-2">col-6</div></div><div class="col-3"><div class="bg-danger rounded h-100 py-2">col-3</div></div></div>
+        <div class="row g-2 flex-grow-1"><div class="col-4"><div class="text-bg-warning rounded h-100 py-2">col-4</div></div><div class="col-4 offset-4"><div class="text-bg-warning rounded h-100 py-2">col-4 offset-4</div></div></div>
+        <div class="row g-2 flex-grow-1"><div class="col-6 order-2"><div class="text-bg-info rounded h-100 py-2">Written first: order-2</div></div><div class="col-6 order-1"><div class="text-bg-info rounded h-100 py-2">Written second: order-1</div></div></div>
+      </section>
+      <h2 class="fs-5 fw-bold text-primary text-uppercase border-bottom border-primary border-2 m-0">Utility classes</h2>
+      <section class="row row-cols-1 row-cols-md-2 g-2">
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Spacing: m-* and p-*</div>
+          <div class="card-body d-flex align-items-center justify-content-center bg-warning-subtle">
+            <span class="bg-white border p-1 m-1">p-1</span><span class="bg-white border p-3 m-1">p-3</span><span class="bg-white border p-4 ms-3">p-4 ms-3</span></div></div></div>
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Colours: text-bg-*</div>
+          <div class="card-body d-flex flex-wrap align-content-center justify-content-center gap-2">
+            <span class="badge text-bg-primary">primary</span><span class="badge text-bg-secondary">secondary</span><span class="badge text-bg-success">success</span><span class="badge text-bg-danger">danger</span><span class="badge text-bg-warning">warning</span><span class="badge text-bg-info">info</span><span class="badge text-bg-dark">dark</span></div></div></div>
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Flex: justify-content-between</div>
+          <div class="card-body d-flex align-items-center justify-content-between">
+            <button class="btn btn-primary">Start</button><button class="btn btn-success">Middle</button><button class="btn btn-danger">End</button></div></div></div>
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Text utilities</div>
+          <div class="card-body d-flex flex-column justify-content-center">
+            <p class="text-start fw-bold m-0">text-start fw-bold</p><p class="text-center fst-italic m-0">text-center fst-italic</p><p class="text-end text-uppercase text-danger m-0">text-end uppercase</p></div></div></div>
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Borders and shadows</div>
+          <div class="card-body d-flex align-items-center justify-content-around">
+            <span class="border border-3 border-primary p-2">border</span><span class="border rounded-pill p-2">rounded-pill</span><span class="shadow rounded p-2">shadow</span></div></div></div>
+        <div class="col"><div class="card h-100"><div class="card-header fw-bold">Sizing: w-25 to w-100</div>
+          <div class="card-body d-flex flex-column justify-content-center gap-1 text-white">
+            <div class="w-25 bg-primary rounded px-2">25%</div><div class="w-50 bg-success rounded px-2">50%</div><div class="w-75 bg-danger rounded px-2">75%</div><div class="w-100 bg-dark rounded px-2">100%</div></div></div></div>
+      </section>
+      <form class="row g-2 bg-white border rounded p-2 align-items-end m-0">
+        <div class="col-12"><h2 class="fs-5 fw-bold m-0">Register (form in a grid)</h2></div>
+        <div class="col-md-4"><label class="form-label mb-1" for="n">Name</label><input id="n" class="form-control form-control-sm" placeholder="Your name"></div>
+        <div class="col-md-4"><label class="form-label mb-1" for="e">Email</label><input id="e" type="email" class="form-control form-control-sm" placeholder="you@example.com"></div>
+        <div class="col-md-2"><label class="form-label mb-1" for="c">Course</label><select id="c" class="form-select form-select-sm"><option>HTML5</option><option>CSS3</option><option>Bootstrap</option></select></div>
+        <div class="col-md-2 d-grid"><button type="button" class="btn btn-primary btn-sm">Submit</button></div>
+      </form>
+    </main>
+    <footer class="bg-primary text-white d-flex justify-content-between px-3 py-2">
+      <span>TechLearn Academy</span><a class="link-light" href="#p1">← Page 2 of 2</a>
+    </footer>
+  </div>
+</body>
+</html>
