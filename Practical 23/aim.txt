@@ -1,0 +1,5 @@
+Aim: Perform maintenance of the deployed website by updating webpage content, checking
+and correcting broken links, validating HTML and CSS, and verifying accessibility and
+responsive behavior across different screen sizes.
+
+Objective: To perform regular maintenance of a deployed website by updating webpage content, identifying and fixing broken links, validating HTML and CSS code, and checking accessibility and responsive behavior across different screen sizes to ensure smooth functionality and an improved user experience.

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Parikshit Mittal, a first semester student">
+<title>Parikshit Mittal | Portfolio</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #334155; color: #0f172a; font: 13px/1.4 system-ui, Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; margin: 12px auto; padding: 7mm; background: #fff;
+  display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding: 10px 14px; border-radius: 8px; background: #134e4a; color: #fff; }
+header a, footer a { color: #fff; }
+h1 { font-size: 21px; }
+h2 { font-size: 15px; color: #0f766e; }
+h3 { font-size: 13px; }
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 8px; padding: 20px; text-align: center; border-radius: 8px; color: #fff;
+  background: linear-gradient(135deg, #134e4a, #0369a1); }
+.hero h2 { color: #fff; font-size: 24px; }
+.grid { display: grid; gap: 9px; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.four { grid-template-columns: repeat(4, 1fr); }
+.two { grid-template-columns: 1fr 1fr; }
+.box { display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 8px; border: 1px solid #99f6e4; border-radius: 8px; background: #f0fdfa; }
+.grow { flex: 1; }
+table { width: 100%; border-collapse: collapse; }
+#report { font-size: 12px; gap: 7px; }
+#report th, #report td { padding: 3px 8px; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; }
+th { background: #ccfbf1; }
+header a, footer a { display: inline-block; padding: 4px 6px; }
+a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.skip { position: absolute; left: -999px; padding: 8px; background: #fff; color: #134e4a; }
+.skip:focus { left: 8px; top: 8px; z-index: 1; }
+caption { text-align: left; font-weight: bold; font-size: 15px; color: #0f766e; padding-bottom: 5px; }
+@media screen and (max-width: 800px) {
+  .page { width: auto; height: auto; margin: 0; }
+  .four { grid-template-columns: 1fr 1fr; }
+  .two, .three { grid-template-columns: 1fr; }
+  footer span { overflow-wrap: anywhere; }
+}
+@media print { body { background: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="page" id="home" aria-label="Portfolio">
+  <header>
+    <h1>Parikshit Mittal</h1>
+    <nav aria-label="Main"><a href="#about">About</a> · <a href="#work">Work</a> · <a href="#report">Maintenance</a></nav>
+  </header>
+  <div class="hero">
+    <h2>Hello, I am learning to build websites</h2>
+    <p>I am a first semester student. This portfolio brings together my web practicals. It is a static site made with HTML and CSS, so the same files are sent to every visitor and no server-side program or database is needed.</p>
+  </div>
+  <h2>My learning goals</h2>
+  <div class="grid three">
+    <div class="box"><h3>Build</h3><p>Make clean, responsive pages that work on phones and laptops.</p></div>
+    <div class="box"><h3>Test</h3><p>Use Developer Tools and validators to find and fix errors.</p></div>
+    <div class="box"><h3>Publish</h3><p>Keep code on GitHub and share finished sites online.</p></div>
+  </div>
+  <h2 id="about">Skills I am learning</h2>
+  <div class="grid four">
+    <div class="box"><h3>HTML5</h3><p>Page structure using headings, links, tables, images and forms</p></div>
+    <div class="box"><h3>CSS3</h3><p>Colours, Flexbox, Grid, media queries and animation</p></div>
+    <div class="box"><h3>Bootstrap</h3><p>A 12-column grid with ready-made buttons, cards and navbar</p></div>
+    <div class="box"><h3>GitHub</h3><p>Stores code, keeps its history and hosts static sites</p></div>
+  </div>
+  <h2 id="work">My web practicals</h2>
+  <div class="grid two grow">
+    <div class="box"><h3>CSS selectors</h3><p>Pseudo-classes such as :hover and :checked, and pseudo-elements such as ::before and ::after.</p></div>
+    <div class="box"><h3>CSS motion</h3><p>Scaling and rotating with transforms, smooth transitions and repeating keyframe animations.</p></div>
+    <div class="box"><h3>Bootstrap layout</h3><p>A responsive layout using rows, columns, spacing and colour utility classes.</p></div>
+    <div class="box"><h3>Student portal</h3><p>A collapsible navbar, dashboard cards, a timetable and student forms.</p></div>
+    <div class="box"><h3>Website debugging</h3><p>Finding broken links and layout faults, then validating the corrected code.</p></div>
+    <div class="box"><h3>Event website</h3><p>Responsive images, lazy loading and deferred video for faster loading.</p></div>
+    <div class="box"><h3>GitHub Pages</h3><p>Preparing a static site and the steps to publish it from a repository.</p></div>
+    <div class="box"><h3>Website maintenance</h3><p>Updating content and checking links, code, accessibility and layout.</p></div>
+  </div>
+  <h2>How a web page works</h2>
+  <table aria-label="How a web page works">
+    <tr><th scope="col">Layer</th><th scope="col">Role</th><th scope="col">Example</th></tr>
+    <tr><td>HTML</td><td>Gives the content and structure</td><td><code>&lt;h1&gt;</code>, <code>&lt;table&gt;</code></td></tr>
+    <tr><td>CSS</td><td>Controls appearance and layout</td><td><code>color</code>, <code>display: grid</code></td></tr>
+    <tr><td>Browser</td><td>Reads both and draws the page</td><td>Chrome, Edge, Firefox, Safari</td></tr>
+    <tr><td>Web host</td><td>Sends the files to visitors</td><td>GitHub Pages</td></tr>
+  </table>
+  <footer><span>© 2026 Parikshit Mittal </span><a href="#report">Page 1 of 2 →</a></footer>
+</section>
+
+<section class="page" id="report" aria-label="Maintenance report">
+  <header><h1>Website Maintenance Report</h1><a href="#home">← Portfolio</a></header>
+  <table class="grow">
+    <caption>Content updates</caption>
+    <tr><th scope="col">Section</th><th scope="col">Change made</th></tr>
+    <tr><td>My web practicals</td><td>Added GitHub Pages and website maintenance</td></tr>
+    <tr><td>Menu</td><td>Deployment link replaced by Maintenance</td></tr>
+    <tr><td>Page 2</td><td>Deployment guide replaced by this report</td></tr>
+    <tr><td>Footer</td><td>Added the last updated date; removed the <code>USERNAME</code> placeholder</td></tr>
+  </table>
+  <table class="grow">
+    <caption>Link check</caption>
+    <tr><th scope="col">Link</th><th scope="col">Goes to</th><th scope="col">Result</th></tr>
+    <tr><td>Skip to content</td><td>Main content</td><td>Added, working</td></tr>
+    <tr><td>About</td><td>Skills section</td><td>Working</td></tr>
+    <tr><td>Work</td><td>Practicals section</td><td>Working</td></tr>
+    <tr><td>Maintenance, Page 1 of 2</td><td>This report</td><td>Working</td></tr>
+    <tr><td>Portfolio, Page 2 of 2</td><td>Page 1</td><td>Working</td></tr>
+  </table>
+  <table class="grow">
+    <caption>Validation</caption>
+    <tr><th scope="col">Check</th><th scope="col">Tool</th><th scope="col">Result</th></tr>
+    <tr><td>HTML</td><td>Nu HTML Checker</td><td>No errors</td></tr>
+    <tr><td>CSS</td><td>Nu HTML Checker, CSS on</td><td>No errors</td></tr>
+  </table>
+  <table class="grow">
+    <caption>Accessibility</caption>
+    <tr><th scope="col">Item</th><th scope="col">Action or result</th></tr>
+    <tr><td>Automated check</td><td>axe-core: no violations found</td></tr>
+    <tr><td>Keyboard users</td><td>Added skip link and visible focus outline</td></tr>
+    <tr><td>Small link targets</td><td>Increased padding around menu and footer links</td></tr>
+    <tr><td>Screen readers</td><td>Labelled sections and menu; added column headers</td></tr>
+    <tr><td>Text on the banner</td><td>White on both gradient colours has at least 4.5:1 contrast</td></tr>
+  </table>
+  <table class="grow">
+    <caption>Responsive test (Chromium)</caption>
+    <tr><th scope="col">Screen width</th><th scope="col">Result</th></tr>
+    <tr><td>320px and 360px (phones)</td><td>No sideways scrolling</td></tr>
+    <tr><td>768px (tablet)</td><td>No sideways scrolling</td></tr>
+    <tr><td>1366px and 1920px (computers)</td><td>No sideways scrolling</td></tr>
+  </table>
+  <table class="grow">
+    <caption>Maintenance schedule</caption>
+    <tr><th scope="col">How often</th><th scope="col">Task</th></tr>
+    <tr><td>Monthly</td><td>Check every link and update practicals</td></tr>
+    <tr><td>After each change</td><td>Validate the code and test on a phone</td></tr>
+  </table>
+  <footer><span>Parikshit Mittal</span><a href="#home">Page 2 of 2</a></footer>
+</section>
+</main>
+</body>
+</html>
