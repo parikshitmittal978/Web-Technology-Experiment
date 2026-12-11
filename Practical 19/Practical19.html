@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; font-size: 13px; }
+  @media print { .page { margin: 0 !important; } }
+  @media screen and (max-width: 767px) { .page { width: auto; height: auto; } }
+</style>
+</head>
+<body class="bg-secondary">
+  <div class="page d-flex flex-column bg-light mx-auto my-md-3 overflow-hidden" id="home">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary px-3">
+      <a class="navbar-brand fw-bold" href="#home">Chitkara Student Portal</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu1" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu1">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#home">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main class="container-fluid d-flex flex-column flex-grow-1 gap-2 p-2">
+      <header class="row g-0 bg-dark text-white rounded-3 p-3 align-items-center flex-grow-1">
+        <div class="col-md-8">
+          <h1 class="fs-3 fw-bold mb-1">Welcome, Parikshit Mittal!</h1>
+          <p class="mb-0">BE . CSE . Semester 1 · Roll No. 2610991081</p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="#services" class="btn btn-warning fw-semibold">Apply for leave</a>
+        </div>
+      </header>
+      <section class="row g-2 text-center text-white">
+        <div class="col-6 col-md-3"><div class="card text-bg-primary h-100"><div class="card-body"><b class="fs-3 d-block">96%</b>Attendance</div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-bg-success h-100"><div class="card-body"><b class="fs-3 d-block">9.67</b>CGPA</div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-bg-danger h-100"><div class="card-body"><b class="fs-3 d-block">2</b>Tasks due</div></div></div>
+        <div class="col-6 col-md-3"><div class="card text-bg-info h-100"><div class="card-body"><b class="fs-3 d-block">5</b>Subjects</div></div></div>
+      </section>
+      <h2 class="fs-5 fw-bold text-primary border-bottom border-primary border-2 m-0" id="courses">My courses</h2>
+      <section class="row g-2">
+        <div class="col-md-4"><div class="card h-100 border-primary">
+          <div class="card-header text-bg-primary fw-bold">Web Technology</div>
+          <div class="card-body"><p>HTML, CSS and Bootstrap with weekly lab work.</p>
+            <div class="progress"><div class="progress-bar" style="width:75%">75%</div></div></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-primary btn-sm">Open course</button></div></div></div>
+        <div class="col-md-4"><div class="card h-100 border-success">
+          <div class="card-header text-bg-success fw-bold">Data Structures</div>
+          <div class="card-body"><p>Arrays, stacks, queues, trees and sorting.</p>
+            <div class="progress"><div class="progress-bar bg-success" style="width:60%">60%</div></div></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-success btn-sm">Open course</button></div></div></div>
+        <div class="col-md-4"><div class="card h-100 border-danger">
+          <div class="card-header text-bg-danger fw-bold">Database Systems</div>
+          <div class="card-body"><p>SQL queries, normalisation and design.</p>
+            <div class="progress"><div class="progress-bar bg-danger" style="width:40%">40%</div></div></div>
+          <div class="card-footer d-grid"><button class="btn btn-outline-danger btn-sm">Open course</button></div></div></div>
+      </section>
+      <section class="row g-2 flex-grow-1">
+        <div class="col-md-8"><div class="card h-100">
+          <div class="card-header fw-bold">Today's timetable</div>
+          <div class="card-body p-2 d-flex">
+            <table class="table table-striped table-bordered text-center align-middle h-100 mb-0">
+              <thead class="table-primary"><tr><th>Time</th><th>Subject</th><th>Room</th></tr></thead>
+              <tbody>
+                <tr><td>09:00</td><td>Web Technology</td><td>Lab 1</td></tr>
+                <tr><td>10:00</td><td>Data Structures</td><td>204</td></tr>
+                <tr><td>11:15</td><td>Database Systems</td><td>206</td></tr>
+                <tr><td>12:15</td><td>Mathematics</td><td>108</td></tr>
+                <tr><td>02:00</td><td>English</td><td>110</td></tr>
+              </tbody>
+            </table>
+          </div></div></div>
+        <div class="col-md-4"><div class="card h-100">
+          <div class="card-header text-bg-warning fw-bold">Notices</div>
+          <ul class="list-group list-group-flush flex-grow-1">
+            <li class="list-group-item flex-fill d-flex align-items-center">Exam form closes 18 Dec</li>
+            <li class="list-group-item flex-fill d-flex align-items-center">Lab record due Friday</li>
+            <li class="list-group-item flex-fill d-flex align-items-center">Library books renewal</li>
+            <li class="list-group-item flex-fill d-flex align-items-center">Sports meet registration</li>
+          </ul></div></div>
+      </section>
+    </main>
+    <footer class="bg-primary text-white d-flex justify-content-between px-3 py-2">
+      <span>Greenfield College</span><a class="link-light" href="#services">Page 1 of 2 →</a>
+    </footer>
+  </div>
+
+  <div class="page d-flex flex-column bg-light mx-auto my-md-3 overflow-hidden" id="services">
+    <nav class="navbar navbar-expand-md navbar-dark bg-primary px-3">
+      <a class="navbar-brand fw-bold" href="#services">Student Services</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu2" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse justify-content-end" id="menu2">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#home">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#help">Help</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main class="container-fluid d-flex flex-column flex-grow-1 gap-2 p-2">
+      <section class="row g-2">
+        <div class="col-md-5"><form class="card h-100">
+          <div class="card-header text-bg-primary fw-bold">Student login</div>
+          <div class="card-body d-flex flex-column justify-content-between gap-2">
+            <div><label class="form-label" for="id">Student ID</label><input class="form-control" id="id" value="2610991081" required></div>
+            <div><label class="form-label" for="pw">Password</label><input class="form-control" id="pw" type="password" required></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="rm"><label class="form-check-label" for="rm">Remember me</label></div>
+            <button class="btn btn-primary w-100">Log in</button>
+          </div></form></div>
+        <div class="col-md-7"><form class="card h-100">
+          <div class="card-header text-bg-success fw-bold">Update profile</div>
+          <div class="card-body row g-2">
+            <div class="col-6"><label class="form-label" for="fn">First name</label><input class="form-control" id="fn" value="Parikshit" required></div>
+            <div class="col-6"><label class="form-label" for="ln">Last name</label><input class="form-control" id="ln" value="Mittal" required></div>
+            <div class="col-12"><label class="form-label" for="em">Email</label><input class="form-control" id="em" type="email" placeholder="you@example.com" required></div>
+            <div class="col-6"><label class="form-label" for="ph">Phone</label><input class="form-control" id="ph" type="tel"></div>
+            <div class="col-6"><label class="form-label" for="sm">Semester</label><select class="form-select" id="sm"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></div>
+            <div class="col-12 d-flex gap-2"><button class="btn btn-success flex-fill">Save</button><button class="btn btn-outline-secondary flex-fill" type="reset">Clear</button></div>
+          </div></form></div>
+      </section>
+      <form class="card flex-grow-1">
+        <div class="card-header text-bg-warning fw-bold">Leave application</div>
+        <div class="card-body d-flex flex-column gap-2">
+          <div class="row g-2">
+            <div class="col-md-4"><label class="form-label" for="fr">From</label><input class="form-control" id="fr" type="date" required></div>
+            <div class="col-md-4"><label class="form-label" for="to">To</label><input class="form-control" id="to" type="date" required></div>
+            <div class="col-md-4"><label class="form-label" for="ty">Type</label><select class="form-select" id="ty"><option>Personal</option><option>Medical</option><option>College event</option></select></div>
+          </div>
+          <label class="form-label m-0" for="rs">Reason</label>
+          <textarea class="form-control flex-grow-1" id="rs" rows="3" required></textarea>
+          <button class="btn btn-warning px-4 align-self-end">Send request</button>
+        </div>
+      </form>
+      <section class="row g-2 text-center">
+        <div class="col-md-4"><div class="card h-100 border-primary"><div class="card-body">
+          <h2 class="fs-6 fw-bold">Fee payment</h2><p>Semester fee status: <span class="badge text-bg-success">Paid</span></p><button class="btn btn-primary btn-sm">View receipt</button></div></div></div>
+        <div class="col-md-4"><div class="card h-100 border-success"><div class="card-body">
+          <h2 class="fs-6 fw-bold">Library</h2><p>Books issued: <span class="badge text-bg-warning">2</span></p><button class="btn btn-success btn-sm">Renew books</button></div></div></div>
+        <div class="col-md-4"><div class="card h-100 border-danger"><div class="card-body">
+          <h2 class="fs-6 fw-bold">Exam hall ticket</h2><p>Status: <span class="badge text-bg-danger">Pending</span></p><button class="btn btn-danger btn-sm">Apply now</button></div></div></div>
+      </section>
+      <section class="card" id="help">
+        <div class="card-header text-bg-dark fw-bold">Help desk</div>
+        <div class="card-body row text-center g-2">
+          <div class="col-md-4"><b class="d-block">Office hours</b>Mon–Sat, 9 am–4 pm</div>
+          <div class="col-md-4"><b class="d-block">Email</b>help@example.com</div>
+          <div class="col-md-4"><b class="d-block">Location</b>Admin block, Room 12</div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-primary text-white d-flex justify-content-between px-3 py-2">
+      <span>Chitkara University</span><a class="link-light" href="#home">← Page 2 of 2</a>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.querySelectorAll('form').forEach(f => f.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Form submitted successfully!');
+    }));
+  </script>
+</body>
+</html>

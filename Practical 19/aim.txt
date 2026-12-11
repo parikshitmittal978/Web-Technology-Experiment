@@ -1,0 +1,5 @@
+Aim: Build a student portal interface using Bootstrap Navbar, responsive navigation, forms,
+buttons, cards, and grid components.
+
+
+Objective: To develop a responsive student portal interface using Bootstrap components such as Navbar, responsive navigation, forms, buttons, cards, and the Grid System to provide an organized, user-friendly, and interactive platform for students to access academic information and services.
