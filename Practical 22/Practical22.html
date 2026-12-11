@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Parikshit Mittal, a first semester student">
+<title>Parikshit Mittal | Portfolio</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #334155; color: #0f172a; font: 13px/1.4 system-ui, Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; margin: 12px auto; padding: 7mm; background: #fff;
+  display: flex; flex-direction: column; gap: 9px; overflow: hidden; }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; padding: 10px 14px; border-radius: 8px; background: #134e4a; color: #fff; }
+header a, footer a { color: #fff; }
+h1 { font-size: 21px; }
+h2 { font-size: 15px; color: #0f766e; }
+h3 { font-size: 13px; }
+.hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  gap: 8px; padding: 20px; text-align: center; border-radius: 8px; color: #fff;
+  background: linear-gradient(135deg, #134e4a, #0369a1); }
+.hero h2 { color: #fff; font-size: 24px; }
+.grid { display: grid; gap: 9px; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.four { grid-template-columns: repeat(4, 1fr); }
+.two { grid-template-columns: 1fr 1fr; }
+.box { display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 14px; border: 1px solid #99f6e4; border-radius: 8px; background: #f0fdfa; }
+.grow { flex: 1; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #cbd5e1; padding: 6px 9px; text-align: left; }
+th { background: #ccfbf1; }
+#deploy { font-size: 12px; gap: 6px; }
+#deploy h2 { font-size: 13.5px; }
+#deploy th, #deploy td { padding: 3px 8px; }
+@media screen and (max-width: 800px) {
+  .page { width: auto; height: auto; margin: 0; }
+  .four { grid-template-columns: 1fr 1fr; }
+  .two, .three { grid-template-columns: 1fr; }
+  footer span { overflow-wrap: anywhere; }
+}
+@media print { body { background: none; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<main>
+<div class="page" id="home">
+  <header>
+    <h1>Parikshit Mittal</h1>
+    <nav><a href="#about">About</a> · <a href="#work">Work</a> · <a href="#deploy">Deployment</a></nav>
+  </header>
+  <div class="hero">
+    <h2>Hello, I am learning to build websites</h2>
+    <p>I am a first semester student. This portfolio brings together my web practicals. It is a static site made with HTML and CSS, so the same files are sent to every visitor and no server-side program or database is needed.</p>
+  </div>
+  <h2>My learning goals</h2>
+  <div class="grid three">
+    <div class="box"><h3>Build</h3><p>Make clean, responsive pages that work on phones and laptops.</p></div>
+    <div class="box"><h3>Test</h3><p>Use Developer Tools and validators to find and fix errors.</p></div>
+    <div class="box"><h3>Publish</h3><p>Keep code on GitHub and share finished sites online.</p></div>
+  </div>
+  <h2 id="about">Skills I am learning</h2>
+  <div class="grid four">
+    <div class="box"><h3>HTML5</h3><p>Page structure using headings, links, tables, images and forms</p></div>
+    <div class="box"><h3>CSS3</h3><p>Colours, Flexbox, Grid, media queries and animation</p></div>
+    <div class="box"><h3>Bootstrap</h3><p>A 12-column grid with ready-made buttons, cards and navbar</p></div>
+    <div class="box"><h3>GitHub</h3><p>Stores code, keeps its history and hosts static sites</p></div>
+  </div>
+  <h2 id="work">My web practicals</h2>
+  <div class="grid two grow">
+    <div class="box"><h3>CSS selectors</h3><p>Pseudo-classes such as :hover and :checked, and pseudo-elements such as ::before and ::after.</p></div>
+    <div class="box"><h3>CSS motion</h3><p>Scaling and rotating with transforms, smooth transitions and repeating keyframe animations.</p></div>
+    <div class="box"><h3>Bootstrap layout</h3><p>A responsive layout using rows, columns, spacing and colour utility classes.</p></div>
+    <div class="box"><h3>Student portal</h3><p>A collapsible navbar, dashboard cards, a timetable and student forms.</p></div>
+    <div class="box"><h3>Website debugging</h3><p>Finding broken links and layout faults, then validating the corrected code.</p></div>
+    <div class="box"><h3>Event website</h3><p>Responsive images, lazy loading and deferred video for faster loading.</p></div>
+  </div>
+  <h2>How a web page works</h2>
+  <table>
+    <tr><th>Layer</th><th>Role</th><th>Example</th></tr>
+    <tr><td>HTML</td><td>Gives the content and structure</td><td><code>&lt;h1&gt;</code>, <code>&lt;table&gt;</code></td></tr>
+    <tr><td>CSS</td><td>Controls appearance and layout</td><td><code>color</code>, <code>display: grid</code></td></tr>
+    <tr><td>Browser</td><td>Reads both and draws the page</td><td>Chrome, Edge, Firefox, Safari</td></tr>
+    <tr><td>Web host</td><td>Sends the files to visitors</td><td>GitHub Pages</td></tr>
+  </table>
+  <footer><span>© 2026 Parikshit Mittal</span><a href="#deploy">Page 1 of 2 →</a></footer>
+</div>
+
+<div class="page" id="deploy">
+  <header><h1>GitHub Pages Deployment</h1><a href="#home">← Portfolio</a></header>
+  <p><b>GitHub Pages</b> is a hosting service that publishes static files from a GitHub repository as a website. A <b>repository</b> is a project folder that also keeps the history of every change.</p>
+  <h2>Create and configure the repository</h2>
+  <table class="grow">
+    <tr><th>Step</th><th>Action on github.com</th></tr>
+    <tr><td>1</td><td>Sign in, select <b>+</b>, then <b>New repository</b>.</td></tr>
+    <tr><td>2</td><td>Name it <code>my-portfolio</code>, choose <b>Public</b>, and create it.</td></tr>
+    <tr><td>3</td><td>Select <b>uploading an existing file</b>.</td></tr>
+    <tr><td>4</td><td>Add <code>index.html</code>, then <b>Commit changes</b>.</td></tr>
+    <tr><td>5</td><td>Open <b>Settings</b>, then <b>Pages</b>.</td></tr>
+    <tr><td>6</td><td>Source: <b>Deploy from a branch</b>. Branch: <b>main</b>, folder <b>/ (root)</b>. Save.</td></tr>
+    <tr><td>7</td><td>Wait for the build, then open the site link shown on the Pages screen.</td></tr>
+  </table>
+  <h2>Update the site using Git (optional)</h2>
+  <table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>git clone REPOSITORY-URL</code></td><td>Copies the repository to your computer</td></tr>
+    <tr><td><code>git add index.html</code></td><td>Selects the changed file</td></tr>
+    <tr><td><code>git commit -m "Update page"</code></td><td>Records the change with a message</td></tr>
+    <tr><td><code>git push</code></td><td>Sends the change to GitHub, which republishes the site</td></tr>
+  </table>
+  <h2>Optimisation</h2>
+  <table class="grow">
+    <tr><th>Technique</th><th>Benefit</th></tr>
+    <tr><td>No images, web fonts or scripts</td><td>Very small download</td></tr>
+    <tr><td>Internal CSS</td><td>No separate stylesheet to load</td></tr>
+    <tr><td>System fonts</td><td>Text appears without a font download</td></tr>
+    <tr><td>Single HTML file</td><td>Easy to upload and update</td></tr>
+  </table>
+  <h2>Test after publishing</h2>
+  <table class="grow">
+    <tr><th>Check</th><th>Expected result</th></tr>
+    <tr><td>Open the live link</td><td>Page appears with colours and layout</td></tr>
+    <tr><td>Select every menu link</td><td>Jumps to the correct section</td></tr>
+    <tr><td>Open on a phone</td><td>One or two columns, no sideways scrolling</td></tr>
+  </table>
+  <h2>Troubleshooting</h2>
+  <table class="grow">
+    <tr><th>Problem</th><th>Solution</th></tr>
+    <tr><td>404 page appears</td><td>Check that <code>index.html</code> is in the root folder, then wait a few minutes</td></tr>
+    <tr><td>Old version still shows</td><td>Wait for the new build, then hard refresh with Ctrl + F5</td></tr>
+    <tr><td>Pages option not working</td><td>On a free account, make sure the repository is Public</td></tr>
+  </table>
+  <footer><span>Live link: https://USERNAME.github.io/my-portfolio/</span><a href="#home">Page 2 of 2</a></footer>
+</div>
+</main>
+</body>
+</html>
