@@ -1,0 +1,5 @@
+Aim: Develop and deploy a complete responsive website integrating HTML5, CSS3,
+Bootstrap, testing, optimization, and deployment techniques as a mini project.
+
+
+Objective: To develop and deploy a complete responsive website mini project by integrating HTML5, CSS3, and Bootstrap, implementing testing and optimization techniques, and deploying the website online to ensure proper functionality, accessibility, responsiveness, and improved user experience across different devices.
